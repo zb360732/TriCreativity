@@ -1,5 +1,7 @@
 # TriCreativity — anonymous review code release
 
+Anonymous review access: [Browse the code and data](https://anonymous.4open.science/r/TriCreativity-5635/README.md).
+
 TriCreativity evaluates combinational, exploratory, and transformational creativity through task-specific metrics. This repository contains the custom benchmark adapters, scoring prompts, the Transformation dataset, and the Taxonomy-Guided Creativity Elicitation (TCE) reference workflow with generic reasoning baselines.
 
 This is a **curated research snapshot for anonymous review**, not the complete upstream EvalScope distribution. Historical implementation names such as `triskill` and `triskill_full` are retained for compatibility; they refer to the TCE implementation, not a separate paper contribution.
@@ -102,4 +104,4 @@ The paper task set is RAT, BATS, Metaphor, AUT, CreativeMath, CS4, NeoCoder, and
 
 The vendored EvalScope code retains its upstream Apache-2.0 license and copyright notices; see [third-party notices](THIRD_PARTY_NOTICES.md). A blanket license for separately authored TCE code, dataset assets, and release helpers has **not** been selected on the authors' behalf; see [license status](LICENSE_STATUS.md). No additional permission is implied for externally acquired datasets.
 
-This tree contains no author list or repository URL. Anonymous hosting, commit identity, repository history, and future release assets must also be checked by the submitting authors. Official review guidance: [ICLR 2027 Author Guide](https://iclr.cc/Conferences/2027/AuthorGuidelines).
+This tree contains no author list or identifying source-repository URL. Anonymous hosting, commit identity, repository history, and future release assets must also be checked by the submitting authors. Official review guidance: [ICLR 2027 Author Guide](https://iclr.cc/Conferences/2027/AuthorGuidelines).
