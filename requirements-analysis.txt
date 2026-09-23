@@ -1,0 +1,2 @@
+# Analysis-only environment (Python >=3.11); tested with Python 3.12 / NumPy 2.3.5.
+numpy==2.3.5

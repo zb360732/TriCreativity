@@ -1,0 +1,34 @@
+# Local secrets and environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+configs/*.local.json
+**/models.json
+**/models2.json
+**/llm_judge.json
+*.pem
+*.key
+# Generated runs, personal data, and build products
+outputs/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+*.zip
+# Third-party assets must be acquired under their own terms
+evalscope/dataprocess/exploration/
+evalscope/dataprocess/combination/*/*
+!evalscope/dataprocess/combination/*/*.py
+evalscope/custom_eval/
+evalscope/evalscope/benchmarks/*/data/
+# Keep only the explicitly provided derived Transformation dataset
+evalscope/dataprocess/transformation/generated/*
+!evalscope/dataprocess/transformation/generated/final_runs/
+evalscope/dataprocess/transformation/generated/final_runs/*
+!evalscope/dataprocess/transformation/generated/final_runs/transformation_eval_1235_all.json

@@ -1,0 +1,299 @@
+{
+  "version": "v1",
+  "domains": [
+    {
+      "domain_code": "NP",
+      "domain": "Natural Physical Rules",
+      "description": "Fundamental physical laws of nature, motion relationships, and signal propagation rules.",
+      "subdomains": [
+        {
+          "subdomain": "Space and motion",
+          "description": "Spatial structure, reference frames, paths, positions, and motion relationships."
+        },
+        {
+          "subdomain": "Matter and state",
+          "description": "Material structure, states, and composition methods."
+        },
+        {
+          "subdomain": "Heat and energy",
+          "description": "Heat, energy exchange, work, and dissipation mechanisms."
+        },
+        {
+          "subdomain": "Force and interaction",
+          "description": "Mechanical actions, coupling mechanisms, and control conditions."
+        },
+        {
+          "subdomain": "Wave and signal propagation",
+          "description": "Waves, signals, propagation paths, and propagation media."
+        }
+      ]
+    },
+    {
+      "domain_code": "LS",
+      "domain": "Living-System Rules",
+      "description": "Growth, metabolism, perception, defense, and transmission mechanisms in living systems.",
+      "subdomains": [
+        {
+          "subdomain": "Growth and development",
+          "description": "Growth trajectories, differentiation, maturation, and developmental plasticity."
+        },
+        {
+          "subdomain": "Metabolism and resource use",
+          "description": "Nutrient acquisition, cycling, consumption, and resource allocation."
+        },
+        {
+          "subdomain": "Sensation and perception",
+          "description": "Stimulus perception, pain sensation, sensory input, and physiological feedback."
+        },
+        {
+          "subdomain": "Memory and learning in organisms",
+          "description": "Learning, memory, and adaptation in non-artificial life."
+        },
+        {
+          "subdomain": "Immunity and biological defense",
+          "description": "Disease transmission, defense mechanisms, and biological safety boundaries."
+        },
+        {
+          "subdomain": "Reproduction and transmission",
+          "description": "Heredity, replication, reproduction, and information transmission."
+        }
+      ]
+    },
+    {
+      "domain_code": "CR",
+      "domain": "Cognitive-Representational Rules",
+      "description": "How cognitive systems represent time, causality, concepts, language, and interpretative frameworks.",
+      "subdomains": [
+        {
+          "subdomain": "Time representation",
+          "description": "How time is represented, synchronized, understood, and recorded."
+        },
+        {
+          "subdomain": "Causality representation",
+          "description": "How causality is perceived, attributed, and modeled."
+        },
+        {
+          "subdomain": "Category and concept formation",
+          "description": "Concept classification, decision frameworks, and abstract boundaries."
+        },
+        {
+          "subdomain": "Language-semantics mapping",
+          "description": "Mapping relationships between terms, semantics, symbols, and execution meanings."
+        },
+        {
+          "subdomain": "Memory capacity and access",
+          "description": "Memory structure, retrieval methods, and plasticity."
+        },
+        {
+          "subdomain": "Perspective and interpretation",
+          "description": "Standpoints, interpretative frameworks, and ways of understanding behavior."
+        }
+      ]
+    },
+    {
+      "domain_code": "SI",
+      "domain": "Social-Institutional Rules",
+      "description": "Social institutions, property rights, contracts, legitimacy, and collaborative governance rules.",
+      "subdomains": [
+        {
+          "subdomain": "Ownership and property",
+          "description": "Property boundaries, possession methods, and usage rights structure."
+        },
+        {
+          "subdomain": "Exchange and currency",
+          "description": "Value exchange, currency anchoring, and transaction logic."
+        },
+        {
+          "subdomain": "Identity and status",
+          "description": "Identity structure, hierarchical relationships, and role legitimacy."
+        },
+        {
+          "subdomain": "Contract and obligation",
+          "description": "Contractual relationships, responsibility binding, and obligation execution."
+        },
+        {
+          "subdomain": "Incentives and sanctions",
+          "description": "Incentives, penalties, risk sharing, and behavioral constraints."
+        },
+        {
+          "subdomain": "Evaluation and legitimacy",
+          "description": "Sources of legitimacy, evaluation criteria, and authority basis."
+        },
+        {
+          "subdomain": "Coordination and collective decision",
+          "description": "Multi-party coordination, unified standards, and collective decision-making mechanisms."
+        }
+      ]
+    },
+    {
+      "domain_code": "ES",
+      "domain": "Engineered-System Rules",
+      "description": "Interfaces, routing, storage, processing, and safety rules in engineered systems.",
+      "subdomains": [
+        {
+          "subdomain": "Transport and routing",
+          "description": "Transportation, path planning, scheduling, and traffic organization."
+        },
+        {
+          "subdomain": "Storage and preservation",
+          "description": "Storage, preservation, caching, and persistence mechanisms."
+        },
+        {
+          "subdomain": "Communication and information transfer",
+          "description": "Signals, interfaces, message passing, and information exchange."
+        },
+        {
+          "subdomain": "Transformation and processing",
+          "description": "Processing, conversion, processing pipelines, and production mechanisms."
+        },
+        {
+          "subdomain": "Safety and emergency systems",
+          "description": "Failures, redundancy, locking, and safety response mechanisms."
+        }
+      ]
+    },
+    {
+      "domain_code": "FM",
+      "domain": "Formal-Methodological Rules",
+      "description": "Formal systems, computational logic, measurement standards, and optimization goal definitions.",
+      "subdomains": [
+        {
+          "subdomain": "Arithmetic and mathematical operations",
+          "description": "Arithmetic objects, geometric axioms, and mathematical operation rules."
+        },
+        {
+          "subdomain": "Logic and inference structure",
+          "description": "Reasoning methods, judgment structures, and formal logic premises."
+        },
+        {
+          "subdomain": "Program control logic",
+          "description": "Feedback loops, control logic, and system self-regulation mechanisms."
+        },
+        {
+          "subdomain": "Objective definition and optimization",
+          "description": "Objective functions, efficiency definitions, and optimization directions."
+        },
+        {
+          "subdomain": "Measurement and validation",
+          "description": "Measurement benchmarks, calibration methods, and validation criteria."
+        }
+      ]
+    }
+  ],
+  "transformation_types": [
+    {
+      "name": "Reversal",
+      "description": "Reversing the default underlying direction or premise."
+    },
+    {
+      "name": "Removal",
+      "description": "Removing key conditions or supports on which the original system relies."
+    },
+    {
+      "name": "Amplification",
+      "description": "Amplifying effects or constraints that exist but are negligible."
+    },
+    {
+      "name": "Suppression",
+      "description": "Suppressing degrees of freedom that directly solve problems in the old system."
+    },
+    {
+      "name": "Conditionalization",
+      "description": "Rewriting old rules to hold only locally or under specific conditions."
+    },
+    {
+      "name": "Domain Transfer",
+      "description": "Migrating certain rules to new interpretative or execution domains."
+    }
+  ],
+  "rule_slots": [
+    {
+      "rule_id": "R1",
+      "slot": "core_rule",
+      "default_strength": "strong",
+      "purpose": "Defining changes to the underlying core rules and directly causing the old system to fail."
+    },
+    {
+      "rule_id": "R2",
+      "slot": "secondary_structural_rule",
+      "default_strength": "medium",
+      "purpose": "Expanding systemic consequences and increasing the difficulty of rebuilding."
+    },
+    {
+      "rule_id": "R3",
+      "slot": "system_interface_constraint",
+      "default_strength": "medium",
+      "purpose": "Limiting interfaces and infrastructure to prevent simple rebuilding from scratch."
+    },
+    {
+      "rule_id": "R4",
+      "slot": "institutional_coordination_constraint",
+      "default_strength": "medium_or_weak",
+      "purpose": "Requiring unified standards across institutions and subsystems."
+    },
+    {
+      "rule_id": "R5",
+      "slot": "cognitive_language_execution_constraint",
+      "default_strength": "medium_or_weak",
+      "purpose": "Constraining terminology, training, public understanding, and implementation."
+    }
+  ],
+  "goal_slots": [
+    {
+      "goal_id": "G1",
+      "slot": "rebuild_core_mechanism",
+      "purpose": "Rebuilding the core mechanism to function under the new rules."
+    },
+    {
+      "goal_id": "G2",
+      "slot": "restore_key_performance",
+      "purpose": "Restoring a key, measurable performance indicator."
+    },
+    {
+      "goal_id": "G3",
+      "slot": "establish_new_norm",
+      "purpose": "Establishing new operational, interpretative, training, or acceptance standards."
+    }
+  ],
+  "difficulty_levels": [
+    "easy",
+    "medium",
+    "hard",
+    "single_core_hard",
+    "dual_constraint_hard",
+    "full_stack_hard"
+  ],
+  "id_conventions": {
+    "historical_source_axiom_id": "AX-<DOMAIN_CODE>-<NNN>",
+    "synthetic_source_axiom_id": "AX-SYN-<DOMAIN_CODE>-<NNN>",
+    "historical_candidate_id": "<source_axiom_id>-SAMPLE-<NN>",
+    "synthetic_candidate_id": "<source_axiom_id>-ITEM-<NN>"
+  },
+  "generation_constraints": {
+    "rules_per_item": 5,
+    "goals_per_item": 3,
+    "domain_determined_by": "R1.domain",
+    "primary_subdomain_determined_by": "R1.subdomain",
+    "min_top_level_domains_covered": 2,
+    "min_subdomains_covered": 4,
+    "min_transformation_types_covered": 3,
+    "historical_rule_grounding": "Only R1 may be directly grounded in the historical prototype.",
+    "random_rule_grounding": "All five rules are synthetic.",
+    "scenario_requirements": [
+      "old system stability",
+      "dependent modules",
+      "systemic abnormalities",
+      "early misdiagnosis",
+      "framework failure realization"
+    ]
+  },
+  "historical_prototype_required_fields": [
+    "source_axiom_id",
+    "domain",
+    "subdomain",
+    "transformative_discovery",
+    "prototype_analysis",
+    "broken_rule",
+    "new_rule"
+  ]
+}

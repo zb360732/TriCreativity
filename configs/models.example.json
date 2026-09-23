@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "name": "model_under_test",
+      "model": "YOUR_MODEL_ID",
+      "api_url": "http://localhost:8000/v1",
+      "api_key": "EMPTY",
+      "api_key_env": "TRICREATIVITY_MODEL_API_KEY"
+    }
+  ]
+}

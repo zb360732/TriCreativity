@@ -1,0 +1,497 @@
+[
+  {
+    "source_axiom_id": "AX-NP-001",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Space and motion",
+    "transformative_discovery": "The cosmic center shifted from Earth to the Sun, dismantling the logic of diurnal motion and absolute coordinate systems based on intuitive observation.",
+    "prototype_analysis": "In 1543, Copernicus published 'On the Revolutions of the Celestial Spheres,' proposing the heliocentric theory.",
+    "broken_rule": "Earth is the immovable center of the universe, and all celestial bodies must revolve around the human observation point.",
+    "new_rule": "The Sun is the center of the planetary system, with celestial motion following heliocentric paths based on gravitational centers."
+  },
+  {
+    "source_axiom_id": "AX-NP-002",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Space and motion",
+    "transformative_discovery": "Earth's landmasses shifted from permanently static to continuously drifting plates, restructuring the spatiotemporal logic of geological stability, mineral distribution, and paleontological evolution.",
+    "prototype_analysis": "In 1912, Wegener proposed the 'continental drift theory.'",
+    "broken_rule": "The Earth's crust is a single, fixed entity with unchanging land and ocean boundaries.",
+    "new_rule": "The crust consists of continuously moving plates, with geographical patterns evolving dynamically over vast timescales."
+  },
+  {
+    "source_axiom_id": "AX-NP-003",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Space and motion",
+    "transformative_discovery": "The state of the universe shifted from constant stillness to continuous overall expansion, transforming the spacetime background from a 'fixed container' to a 'dynamically expanding fluid.'",
+    "prototype_analysis": "In 1929, Hubble discovered galactic redshift and established Hubble's Law.",
+    "broken_rule": "The universe is eternally static, infinitely uniform in spatial scale and galactic distribution.",
+    "new_rule": "Spacetime is expanding overall, with distances between galaxies increasing over time."
+  },
+  {
+    "source_axiom_id": "AX-NP-004",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Space and motion",
+    "transformative_discovery": "Gravity shifted from a constant external background to a fundamental variable affecting spacetime structure, causing unavoidable time and distance observation offsets between urban stations at different altitudes.",
+    "prototype_analysis": "The paradigm shift from Newton's universal gravitation to general relativity.",
+    "broken_rule": "Different altitudes or locations share the same absolute time and space framework; gravity does not alter the measurement baselines for timekeeping and distance.",
+    "new_rule": "Gravity causes spacetime curvature; timekeeping and path estimation require gravitational redshift mapping and relativistic compensation layers for cross-regional alignment."
+  },
+  {
+    "source_axiom_id": "AX-NP-005",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Matter and state",
+    "transformative_discovery": "Atomic structure shifted from a solid sphere to a mostly empty space with a tiny nucleus, completely altering the physical models of matter occupying space and collision reactions.",
+    "prototype_analysis": "In 1911, Rutherford established the nuclear atomic model through alpha particle scattering experiments.",
+    "broken_rule": "Atoms are dense, indivisible, or uniformly distributed solid mass spheres.",
+    "new_rule": "The interior of an atom is mostly empty, with the vast majority of mass concentrated in a tiny nucleus."
+  },
+  {
+    "source_axiom_id": "AX-NP-006",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Matter and state",
+    "transformative_discovery": "Mass and energy shifted from independently conserved to interchangeable equivalent entities, breaking the absolute physical barrier between matter and energy.",
+    "prototype_analysis": "In 1905, Einstein derived the mass-energy equivalence equation E=mc².",
+    "broken_rule": "Mass and energy are two distinct, independently conserved physical attributes.",
+    "new_rule": "Mass and energy can be interconverted; matter is essentially highly concentrated energy."
+  },
+  {
+    "source_axiom_id": "AX-NP-007",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Matter and state",
+    "transformative_discovery": "Energy exchange shifted from continuous and smooth to discontinuous quantum leaps, reshaping the stepwise rules of radiation and heat exchange at the microscopic scale.",
+    "prototype_analysis": "In 1900, Planck proposed the 'quantum hypothesis for black-body radiation.'",
+    "broken_rule": "Energy exchange is a smooth, continuous, and infinitely divisible process.",
+    "new_rule": "Energy exchange must occur in discrete, integer multiples of the smallest unit (quantum)."
+  },
+  {
+    "source_axiom_id": "AX-NP-008",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Heat and energy",
+    "transformative_discovery": "Heat phenomena are no longer simple caloric storage but a manifestation of the system's internal microscopic state, causing temperature readings to no longer equate to linear energy changes.",
+    "prototype_analysis": "The shift from caloric theory to modern thermodynamics/statistical mechanics understanding.",
+    "broken_rule": "Heat is an independent entity that can be stored, transferred, and conserved in total amount like a fluid within matter.",
+    "new_rule": "Heat is the kinetic energy of random microscopic particle motion; heat exchange outcomes are governed by system entropy increase and overall structural feedback."
+  },
+  {
+    "source_axiom_id": "AX-NP-009",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Heat and energy",
+    "transformative_discovery": "Electrical conductivity of matter was revised from 'inevitable resistance loss' to 'complete disappearance of resistance under specific conditions,' dismantling the logic of energy transmission based on Joule heating loss.",
+    "prototype_analysis": "In 1911, Onnes discovered the 'superconductivity phenomenon.'",
+    "broken_rule": "Electric current flowing through any macroscopic material inevitably involves resistance and heat loss.",
+    "new_rule": "Under specific low-temperature conditions, electron pairs can achieve lossless superfluid flow."
+  },
+  {
+    "source_axiom_id": "AX-NP-010",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Force and interaction",
+    "transformative_discovery": "The principle of flight was revised from static air buoyancy to utilizing dynamic lift generated by fluid velocity differences, extending transportation logic into three-dimensional high-speed space.",
+    "prototype_analysis": "In 1903, the Wright brothers achieved controlled powered flight.",
+    "broken_rule": "Objects must ascend by being lighter than air to achieve static equilibrium.",
+    "new_rule": "Dynamic, controllable lift is achieved by creating pressure differences above and below wings through relative motion."
+  },
+  {
+    "source_axiom_id": "AX-NP-011",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Force and interaction",
+    "transformative_discovery": "Wind resistance logic for bridges was revised from 'increasing stiffness and weight' to 'controlling aeroelastic self-excited oscillations,' revealing the coupling law of torsional moments in fluid-structure interaction.",
+    "prototype_analysis": "In 1940, the Tacoma Narrows Bridge collapsed due to flutter in crosswinds.",
+    "broken_rule": "Wind only exerts static pressure on structures; increasing weight and stiffness is the sole method to enhance wind resistance.",
+    "new_rule": "Wind loads can couple with structural frequencies, requiring aerodynamic shape design to suppress aeroelastic self-excited oscillations."
+  },
+  {
+    "source_axiom_id": "AX-NP-012",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Wave and signal propagation",
+    "transformative_discovery": "Electricity and magnetism were revised from isolated phenomena to a unified electromagnetic field with mutual induction, defining new rules for energy propagation as waves in vacuum.",
+    "prototype_analysis": "In 1865, Maxwell published 'A Dynamical Theory of the Electromagnetic Field.'",
+    "broken_rule": "Electricity and magnetism are two independent natural phenomena; energy propagation relies on physical media.",
+    "new_rule": "Electromagnetic fields induce each other and propagate as waves through space (including vacuum)."
+  },
+  {
+    "source_axiom_id": "AX-NP-013",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Wave and signal propagation",
+    "transformative_discovery": "Light does not only travel in straight lines; imaging and visibility also depend on the overall wave propagation structure, rewriting observation benchmarks in complex environments.",
+    "prototype_analysis": "The paradigm shift from geometric optics to wave optics.",
+    "broken_rule": "Light rays always travel in straight lines locally; occlusion can be fully determined by geometric line-of-sight paths.",
+    "new_rule": "Light exhibits coherence and interference; imaging quality and visibility are governed by the overall wavefront structure."
+  },
+  {
+    "source_axiom_id": "AX-NP-014",
+    "domain": "Natural Physical Rules",
+    "subdomain": "Wave and signal propagation",
+    "transformative_discovery": "Wireless signals were revised from line-of-sight propagation only to global transmission via ionospheric reflection, breaking the rule that long-distance communication requires cables.",
+    "prototype_analysis": "In 1901, Marconi achieved transatlantic radio communication.",
+    "broken_rule": "Long-distance communication beyond the horizon requires expensive undersea cables or physical relay stations.",
+    "new_rule": "Utilizing atmospheric physical properties as reflective 'mirrors' enables electromagnetic wave reflection beyond Earth's curvature."
+  },
+  {
+    "source_axiom_id": "AX-LS-001",
+    "domain": "Living-System Rules",
+    "subdomain": "Growth and development",
+    "transformative_discovery": "The origin of species was revised from divine creation and immutability to continuous evolution through natural selection, establishing a dynamic feedback logic between life traits and environmental pressures.",
+    "prototype_analysis": "In 1859, Darwin published 'On the Origin of Species.'",
+    "broken_rule": "Biological species are divinely created and eternal, with life forms having predetermined purposes.",
+    "new_rule": "Species continuously evolve and restructure through genetic variation and environmental selection feedback mechanisms."
+  },
+  {
+    "source_axiom_id": "AX-LS-002",
+    "domain": "Living-System Rules",
+    "subdomain": "Growth and development",
+    "transformative_discovery": "Mature somatic cells were revised from irreversible development to being reprogrammable to a totipotent state, breaking the axiom that differentiation maturity is the endpoint of development.",
+    "prototype_analysis": "In 2006, Yamanaka achieved induced pluripotent stem (iPS) cell induction.",
+    "broken_rule": "Once cells differentiate into specific organ tissues, their developmental path is locked and irreversible.",
+    "new_rule": "Mature cell identity is plastic; transcription factors can induce reversion to an embryonic initial state."
+  },
+  {
+    "source_axiom_id": "AX-LS-003",
+    "domain": "Living-System Rules",
+    "subdomain": "Metabolism and resource use",
+    "transformative_discovery": "Blood movement was redefined from consumption-driven to circulatory flow within a closed system, reshaping the fluid dynamics logic of material metabolism and transport in the human body.",
+    "prototype_analysis": "Harvey published 'On the Motion of the Heart and Blood' in 1628.",
+    "broken_rule": "Blood was continuously produced by the liver and completely consumed in distal tissues.",
+    "new_rule": "Blood is continuously recirculated in a closed tubular system driven by the heart."
+  },
+  {
+    "source_axiom_id": "AX-LS-004",
+    "domain": "Living-System Rules",
+    "subdomain": "Metabolism and resource use",
+    "transformative_discovery": "Agricultural nutrient supply was redefined from reliance on natural biological cycles to industrial nitrogen fixation, breaking the natural limit axiom of land carrying capacity.",
+    "prototype_analysis": "The Haber-Bosch process achieved synthetic ammonia production in 1909.",
+    "broken_rule": "Soil fertility was limited by the natural nitrogen cycle speed and land fallow rhythms of the biosphere.",
+    "new_rule": "Humans use industrial means to fix nitrogen from the atmosphere, achieving artificial, high-intensity nutrient replenishment."
+  },
+  {
+    "source_axiom_id": "AX-LS-005",
+    "domain": "Living-System Rules",
+    "subdomain": "Sensation and perception",
+    "transformative_discovery": "Surgical pain was redefined from a physiological inevitability to a sensory logic that can be chemically interrupted, fully decoupling medical procedures from pain perception.",
+    "prototype_analysis": "Morton first demonstrated ether anesthesia in surgery in 1846.",
+    "broken_rule": "Physical injury inevitably accompanies severe pain; pain is an unalterable physiological feedback during surgery.",
+    "new_rule": "Chemical molecules block nerve signal transmission, temporarily decoupling consciousness from physiological trauma."
+  },
+  {
+    "source_axiom_id": "AX-LS-006",
+    "domain": "Living-System Rules",
+    "subdomain": "Memory and learning in organisms",
+    "transformative_discovery": "Plants can still generate learning and memory through stimuli without a nervous system, reshaping the adaptation logic of life behaviors.",
+    "prototype_analysis": "In 2014, mimosa plants remembered drop stimuli through habituation experiments and retained it for weeks.",
+    "broken_rule": "Learning and memory must rely on neurons and brain structures to occur.",
+    "new_rule": "Information processing can be encoded in intracellular calcium signals or chemical feedback loops; non-neural life can also achieve memory and learning."
+  },
+  {
+    "source_axiom_id": "AX-LS-007",
+    "domain": "Living-System Rules",
+    "subdomain": "Immunity and biological defense",
+    "transformative_discovery": "Disease transmission rules were redefined from 'miasma in the air' to 'water source topology,' shifting the focus of epidemic prevention from blocking respiration to cutting off water supply networks.",
+    "prototype_analysis": "In 1854, John Snow located the Broad Street pump in London through cholera mapping.",
+    "broken_rule": "Diseases spread through foul-smelling gases (miasma) in the air, unrelated to population contact or water sources.",
+    "new_rule": "Pathogens enter the system through specific physical media (e.g., water), and their transmission paths are determined by network connectivity."
+  },
+  {
+    "source_axiom_id": "AX-LS-008",
+    "domain": "Living-System Rules",
+    "subdomain": "Reproduction and transmission",
+    "transformative_discovery": "Biological inheritance was redefined from blood fusion to mathematical combinations of discrete gene units, establishing granular rules for trait transmission.",
+    "prototype_analysis": "In 1865, Mendel discovered the laws of inheritance through pea experiments.",
+    "broken_rule": "Parental traits mix like liquids in offspring and are permanently diluted.",
+    "new_rule": "Inheritance is controlled by independent discrete units (genes), following clear mathematical combination rules."
+  },
+  {
+    "source_axiom_id": "AX-LS-009",
+    "domain": "Living-System Rules",
+    "subdomain": "Reproduction and transmission",
+    "transformative_discovery": "Genetic information was redefined from protein-based to DNA double-helix encoding, reducing the blueprint of life from chemical structures to readable digital sequences.",
+    "prototype_analysis": "In 1953, Watson and Crick discovered the DNA double-helix structure.",
+    "broken_rule": "Complex life instructions must be directly carried by proteins with extremely diverse structures.",
+    "new_rule": "Life instructions are encoded in simple nucleotide base pair sequences, featuring digital and complementary characteristics."
+  },
+  {
+    "source_axiom_id": "AX-CR-001",
+    "domain": "Cognitive-Representational Rules",
+    "subdomain": "Time representation",
+    "transformative_discovery": "Time was redefined from local astronomical phenomena to an abstract coordinate for network coordination, resolving scheduling conflicts in high-speed transportation networks.",
+    "prototype_analysis": "In 1840, Britain implemented 'railway time,' prioritizing administrative time over solar time.",
+    "broken_rule": "Time was a phenomenon corresponding independently to local sun positions; each town had its own natural time axiom.",
+    "new_rule": "Time is an abstract standard for network synchronization; all nodes must be forcibly aligned to a unified logical coordinate."
+  },
+  {
+    "source_axiom_id": "AX-CR-002",
+    "domain": "Cognitive-Representational Rules",
+    "subdomain": "Time representation",
+    "transformative_discovery": "The brain contains specialized neurons that measure the passage of time, integrating time as an independent dimension with space in memory.",
+    "prototype_analysis": "Time cells were discovered in the hippocampus in the early 21st century.",
+    "broken_rule": "Time is merely an abstract background of the external environment, with the nervous system indirectly estimating it by perceiving spatial changes.",
+    "new_rule": "The brain has an endogenous time-measuring framework, generating direct representations of duration through specific cell sequences."
+  },
+  {
+    "source_axiom_id": "AX-CR-003",
+    "domain": "Cognitive-Representational Rules",
+    "subdomain": "Causality representation",
+    "transformative_discovery": "The sense of causality does not come from long-term logical reasoning but from the brain's instantaneous visual perception of object motion features.",
+    "prototype_analysis": "In the 1940s, Michotte demonstrated causal illusions through the 'launching effect' experiment.",
+    "broken_rule": "Causality is an abstract logical rule summarized at the conscious level after observing multiple correlations.",
+    "new_rule": "The brain has an underlying 'causal perception' trigger mechanism, generating causal explanations under specific physical conditions."
+  },
+  {
+    "source_axiom_id": "AX-CR-004",
+    "domain": "Cognitive-Representational Rules",
+    "subdomain": "Category and concept formation",
+    "transformative_discovery": "Human decision-making was revised from 'expected value maximization' to irrational biases based on sensitivity to gains and losses, overturning the rational agent assumption.",
+    "prototype_analysis": "In 1979, Kahneman and Tversky proposed 'prospect theory'.",
+    "broken_rule": "People objectively weigh the expected benefits of all options and choose the one that maximizes value.",
+    "new_rule": "Decisions are influenced by framing effects, with aversion to losses far exceeding the pursuit of equivalent gains."
+  },
+  {
+    "source_axiom_id": "AX-CR-005",
+    "domain": "Cognitive-Representational Rules",
+    "subdomain": "Language-semantics mapping",
+    "transformative_discovery": "Language acquisition was revised from imitation to the brain's innate universal grammar structure, reconstructing the biological hardware rules of cognitive development.",
+    "prototype_analysis": "In 1957, Chomsky published 'Syntactic Structures'.",
+    "broken_rule": "Language is entirely a skill acquired through imitation of environmental sounds and conditioned learning.",
+    "new_rule": "Humans are born with a 'language acquisition device'; language is an expression of biological genetic algorithms."
+  },
+  {
+    "source_axiom_id": "AX-CR-006",
+    "domain": "Cognitive-Representational Rules",
+    "subdomain": "Memory capacity and access",
+    "transformative_discovery": "Brain connections were revised from being fixed after maturity to being continuously restructured by stimuli, reshaping the dynamic rules of learning and recovery.",
+    "prototype_analysis": "The establishment of neuroplasticity theory in the late 20th century.",
+    "broken_rule": "The brain's neural network structure is fixed after development and cannot be repaired through reorganization after damage.",
+    "new_rule": "Neural networks undergo continuous physical changes based on experience, with functional areas capable of dynamic migration and takeover."
+  },
+  {
+    "source_axiom_id": "AX-CR-007",
+    "domain": "Cognitive-Representational Rules",
+    "subdomain": "Memory capacity and access",
+    "transformative_discovery": "Memory was revised from accurate playback of objective facts to context-based fragmented construction, destroying its reliability as a truth storage device.",
+    "prototype_analysis": "Loftus's experimental research on 'false memory' in 1974.",
+    "broken_rule": "Memory records past events like a video recorder and replays them exactly during retrieval.",
+    "new_rule": "Memory is a creative reconstruction based on existing schemas and current cues, highly susceptible to interference."
+  },
+  {
+    "source_axiom_id": "AX-CR-008",
+    "domain": "Cognitive-Representational Rules",
+    "subdomain": "Perspective and interpretation",
+    "transformative_discovery": "Human behavior was revised from being led by rational consciousness to being driven by deep subconscious forces, reshaping the logic of psychological intervention.",
+    "prototype_analysis": "Freud founded psychoanalysis in the 1890s.",
+    "broken_rule": "Human behavior is a causal result entirely controlled by rational thought and subjective will.",
+    "new_rule": "Behavior is driven by subconscious desires and childhood experiences, with conscious rationality often serving as post-hoc justification."
+  },
+  {
+    "source_axiom_id": "AX-SI-001",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Ownership and property",
+    "transformative_discovery": "Land was revised from a shared use structure to an exclusively owned property unit, causing the collapse of traditional collaboration and distribution rules.",
+    "prototype_analysis": "The British Enclosure Movement transformed common land into enclosed private property.",
+    "broken_rule": "Land consists of a complex use structure organized collectively by villages, with shared rights as the default premise of order.",
+    "new_rule": "Land is a legally defined property with clear boundaries, exclusive ownership, and independent tradability, requiring rights to be redefined through contracts."
+  },
+  {
+    "source_axiom_id": "AX-SI-002",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Ownership and property",
+    "transformative_discovery": "Product usage rights were redefined from permanent physical ownership to digital access authorization, shifting the business logic from 'asset transactions' to 'service access'.",
+    "prototype_analysis": "The shift to subscription models (SaaS) in the software and content industries during the 2010s.",
+    "broken_rule": "Consumers obtain permanent physical ownership and absolute control of a product by paying consideration.",
+    "new_rule": "Products exist as services; users pay for authorization over a specific period, with ownership retained by the issuer."
+  },
+  {
+    "source_axiom_id": "AX-SI-003",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Exchange and currency",
+    "transformative_discovery": "Monetary value was redefined from being anchored to physical gold and silver to an abstract contract based on national credit, establishing the modern financial system.",
+    "prototype_analysis": "The decoupling of the U.S. dollar from gold in 1971 (collapse of the Bretton Woods system).",
+    "broken_rule": "Currency must have intrinsic physical value or be redeemable for an equivalent amount of physical precious metal at any time.",
+    "new_rule": "Monetary value stems from societal consensus on the credit of the sovereign issuer, with its total supply dynamically adjusted by macroeconomic policies."
+  },
+  {
+    "source_axiom_id": "AX-SI-004",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Exchange and currency",
+    "transformative_discovery": "Currency was redefined from a stable measure of purchasing power to a liability that depreciates hourly, transforming the essence of transactions from 'equivalent exchange' to 'ultra-fast liquidity transfer'.",
+    "prototype_analysis": "The emergence of the Rentenmark during Germany's hyperinflation in 1923.",
+    "broken_rule": "Currency has a stable value storage function over time, with nominal numbers positively correlated with purchasing power.",
+    "new_rule": "Value is anchored by physical collateral rather than face value, and transactions must be completed in an extremely short time frame."
+  },
+  {
+    "source_axiom_id": "AX-SI-005",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Identity and status",
+    "transformative_discovery": "Large organization governance was redefined from paternalistic rule by individuals to impersonal bureaucratic rationality, achieving standardized restructuring of social governance.",
+    "prototype_analysis": "Max Weber's proposal of the 'bureaucracy' theory in the early 20th century.",
+    "broken_rule": "An organization's effectiveness and loyalty depend on attachment to the leader's personal charisma, kinship, or status.",
+    "new_rule": "Organizational operations follow impersonal regulations, with rights and obligations attached to positions rather than individual entities."
+  },
+  {
+    "source_axiom_id": "AX-SI-006",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Contract and obligation",
+    "transformative_discovery": "Legal rights were redefined from bloodline/status subordination to independent contractual equality, achieving a paradigm shift from a status-based society to a contract-based society.",
+    "prototype_analysis": "Maine's proposal of evolutionary theory in 'Ancient Law' in 1861.",
+    "broken_rule": "A person's rights and obligations are predetermined by their birth, class, or status in the kinship system.",
+    "new_rule": "Social relations are defined by mutually agreed, legally binding, and equal contracts between independent individuals."
+  },
+  {
+    "source_axiom_id": "AX-SI-007",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Contract and obligation",
+    "transformative_discovery": "The entity undertaking business activities was redefined from natural person partnerships to independent, asset-holding, limited liability corporate entities, decoupling risk from individuals.",
+    "prototype_analysis": "The widespread adoption of the limited liability company system in the mid-19th century.",
+    "broken_rule": "Investors bear unlimited joint liability for business debts, and the enterprise is an extension of the individual operator.",
+    "new_rule": "A company is an independent legal entity; shareholders are liable for company debts only to the extent of their capital contribution."
+  },
+  {
+    "source_axiom_id": "AX-SI-008",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Incentives and sanctions",
+    "transformative_discovery": "Risk was redefined from being borne by individuals to being shared socially through the law of large numbers, establishing economic rules for risk socialization.",
+    "prototype_analysis": "Lloyd's establishment of the modern insurance mechanism in the late 17th century.",
+    "broken_rule": "Accidental disasters are a certain fate that individuals must bear, with losses compensated through savings or charity.",
+    "new_rule": "Using probability prediction to spread low-probability, high-loss events into high-probability, low-cost shares, achieving mutual aid and shared burden."
+  },
+  {
+    "source_axiom_id": "AX-SI-009",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Evaluation and legitimacy",
+    "transformative_discovery": "Political legitimacy was redefined from 'divine right' to 'popular mandate,' reconstructing the political operating axioms of the modern state.",
+    "prototype_analysis": "Rousseau's publication of 'The Social Contract' in 1762.",
+    "broken_rule": "The ruler's power derives from supernatural divine grant, and the ruled have only a natural duty of absolute obedience.",
+    "new_rule": "Political power is a secular contract formed by citizens ceding some rights for the public good."
+  },
+  {
+    "source_axiom_id": "AX-SI-010",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Coordination and collective decision",
+    "transformative_discovery": "Financial records were rewritten from one-way flow to double-entry logic with balanced debits and credits, establishing rules for dynamic capital tracking and self-correction.",
+    "prototype_analysis": "In 1494, Pacioli summarized and popularized 'double-entry bookkeeping'.",
+    "broken_rule": "Financial management involved linear, isolated records of cash flow, lacking systematic balance verification.",
+    "new_rule": "Every transaction must simultaneously reflect changes in assets and liabilities, achieving control through the accounting equation."
+  },
+  {
+    "source_axiom_id": "AX-SI-011",
+    "domain": "Social-Institutional Rules",
+    "subdomain": "Coordination and collective decision",
+    "transformative_discovery": "Trust generation was rewritten from central institution endorsement to computational consensus among distributed nodes, establishing credit rules in a trustless environment.",
+    "prototype_analysis": "In 2008, Satoshi Nakamoto published the 'Bitcoin Whitepaper'.",
+    "broken_rule": "Any credible transaction required centralized review by a recognized authoritative body.",
+    "new_rule": "Through open algorithmic competition and timestamped chains, strangers can establish hard, technology-based trust."
+  },
+  {
+    "source_axiom_id": "AX-ES-001",
+    "domain": "Engineered-System Rules",
+    "subdomain": "Transport and routing",
+    "transformative_discovery": "Global trade was rewritten from bulk cargo handling to standardized container intermodal transport, achieving complete unification of global supply chain interfaces.",
+    "prototype_analysis": "Standardized container shipping began in 1956.",
+    "broken_rule": "Goods required individual handling in logistics, with transfers between transport modes relying on cumbersome loading and unloading.",
+    "new_rule": "Through standardized physical packaging, seamless, automated, low-cost flow across sea, land, and air transport is achieved."
+  },
+  {
+    "source_axiom_id": "AX-ES-002",
+    "domain": "Engineered-System Rules",
+    "subdomain": "Storage and preservation",
+    "transformative_discovery": "By rapidly cooling past the ice crystal formation threshold, the original cellular texture and nutrients of food are physically preserved intact.",
+    "prototype_analysis": "In the 1920s, Birdseye invented 'flash freezing' technology.",
+    "broken_rule": "Freezing inevitably caused significant quality loss, as large ice crystals pierced cell walls, leading to leakage.",
+    "new_rule": "Controlling cooling rate to achieve microfine ice crystals locks biological tissue in a 'freshness' moment."
+  },
+  {
+    "source_axiom_id": "AX-ES-003",
+    "domain": "Engineered-System Rules",
+    "subdomain": "Communication and information transfer",
+    "transformative_discovery": "Circuit switching was rewritten from vacuum tubes to solid-state semiconductors, establishing the foundational engineering axiom of exponential growth in computing power with density.",
+    "prototype_analysis": "In 1947, Bell Labs invented the 'transistor'.",
+    "broken_rule": "Logic operations relied on bulky, high-energy, fragile vacuum tube thermionic emission components.",
+    "new_rule": "Logic control is achieved through electron movement within solid materials, offering near-limitless scaling potential."
+  },
+  {
+    "source_axiom_id": "AX-ES-004",
+    "domain": "Engineered-System Rules",
+    "subdomain": "Communication and information transfer",
+    "transformative_discovery": "Data communication was rewritten from continuous circuit switching to fragmented packet switching, reconstructing network survival logic under partial damage.",
+    "prototype_analysis": "In 1969, ARPANET adopted packet switching technology.",
+    "broken_rule": "Communication between two points required pre-establishing and monopolizing a complete, closed physical channel.",
+    "new_rule": "Information is broken into independent data packets that autonomously find dynamic optimal paths in a distributed topology."
+  },
+  {
+    "source_axiom_id": "AX-ES-005",
+    "domain": "Engineered-System Rules",
+    "subdomain": "Transformation and processing",
+    "transformative_discovery": "Mechanical power was rewritten from reliance on biological energy to thermal/kinetic physical conversion, initiating rules for industrial systems to harness natural energy.",
+    "prototype_analysis": "In 1769, Watt improved the steam engine.",
+    "broken_rule": "Productivity scale was limited by human/animal physical limits or geographic dependence on wind/water power.",
+    "new_rule": "Utilizing heat from combustion to produce continuous mechanical work enables large-scale, cross-domain kinetic energy conversion."
+  },
+  {
+    "source_axiom_id": "AX-ES-006",
+    "domain": "Engineered-System Rules",
+    "subdomain": "Transformation and processing",
+    "transformative_discovery": "Manufacturing logic was rewritten from artisan single-piece crafting to modular assembly based on standardized interchangeable parts, reshaping the global manufacturing collaboration chain.",
+    "prototype_analysis": "In the early 19th century, Whitney promoted the 'interchangeable parts' model.",
+    "broken_rule": "Complex machines were unique wholes; damaged parts required custom repairs from the original manufacturer.",
+    "new_rule": "Machines consist of error-controlled standard components; identical parts can be freely replaced worldwide."
+  },
+  {
+    "source_axiom_id": "AX-ES-007",
+    "domain": "Engineered-System Rules",
+    "subdomain": "Safety and emergency systems",
+    "transformative_discovery": "System safety logic was rewritten from 'device failure causes paralysis' to 'device failure triggers physical lockout', establishing the engineering principle of 'fail-safe'.",
+    "prototype_analysis": "In 1869, Westinghouse invented the 'automatic air brake'.",
+    "broken_rule": "Defensive effects (like braking) require applied power; system failure means loss of control.",
+    "new_rule": "Failure (e.g., pipe disconnection) itself triggers braking, with the system defaulting to a preset safe locked state."
+  },
+  {
+    "source_axiom_id": "AX-FM-001",
+    "domain": "Formal-Methodological Rules",
+    "subdomain": "Arithmetic and mathematical operations",
+    "transformative_discovery": "Defined 'nothing' as a concrete arithmetic operand, establishing a complete algebraic system covering positive and negative fluctuations.",
+    "prototype_analysis": "In 628 AD, Indian mathematicians established the four arithmetic rules for zero.",
+    "broken_rule": "Mathematical operations must target actual existing entities; zero only represents a placeholder or absolute nothingness.",
+    "new_rule": "Zero is an algebraic entity with operational properties, defining the balance point and transformation rules on the number axis."
+  },
+  {
+    "source_axiom_id": "AX-FM-002",
+    "domain": "Formal-Methodological Rules",
+    "subdomain": "Arithmetic and mathematical operations",
+    "transformative_discovery": "Spatial representation was rewritten from flat Euclidean geometry to curved non-Euclidean geometry, rendering measurement systems based on the parallel postulate entirely invalid.",
+    "prototype_analysis": "Establishment of non-Euclidean geometric axioms and their application in general relativity.",
+    "broken_rule": "Local space stability follows Euclidean geometry; only one parallel line exists through a point outside a line; triangle angles sum to a constant.",
+    "new_rule": "Geometric properties depend on spatial curvature; lines are defined by geodesics; measurements require zonal curvature conversion."
+  },
+  {
+    "source_axiom_id": "AX-FM-003",
+    "domain": "Formal-Methodological Rules",
+    "subdomain": "Logic and inference structure",
+    "transformative_discovery": "Encrypted communication was rewritten from pre-shared keys to asymmetric public-private key pairs, redefining the mathematical axioms for internet privacy protection.",
+    "prototype_analysis": "In 1976, Diffie and Hellman proposed the 'public key cryptosystem'.",
+    "broken_rule": "Encryption and decryption must share the same secret, which must be exchanged in advance in a secure environment.",
+    "new_rule": "Public keys encrypt openly; private keys decrypt privately, leveraging mathematical complexity for asymmetric trust."
+  },
+  {
+    "source_axiom_id": "AX-FM-004",
+    "domain": "Formal-Methodological Rules",
+    "subdomain": "Program control logic",
+    "transformative_discovery": "Machine operation was rewritten from passive instructions to self-regulation based on feedback loops, establishing closed-loop adaptive rules for engineering systems.",
+    "prototype_analysis": "In 1948, Wiener published 'Cybernetics'.",
+    "broken_rule": "System state is linearly determined by preset input instructions; the system does not perceive external interference on execution results.",
+    "new_rule": "By comparing deviations between actual results and targets, the system continuously adjusts behavior to achieve the preset state."
+  },
+  {
+    "source_axiom_id": "AX-FM-005",
+    "domain": "Formal-Methodological Rules",
+    "subdomain": "Objective definition and optimization",
+    "transformative_discovery": "Industrial efficiency was rewritten from 'large inventories hedge risk' to 'process synchronization with zero inventory', reshaping the time axioms of supply chains.",
+    "prototype_analysis": "In the mid-20th century, Toyota established the 'lean production system'.",
+    "broken_rule": "Redundant inventories must be prepared to handle production line uncertainties; inventory is an asset.",
+    "new_rule": "Demand-pull achieves precise alignment; any inventory beyond immediate need is waste that masks system defects."
+  },
+  {
+    "source_axiom_id": "AX-FM-006",
+    "domain": "Formal-Methodological Rules",
+    "subdomain": "Measurement and validation",
+    "transformative_discovery": "Observation logic was rewritten from 'absolute reference frame' to 'constant speed of light', invalidating all measurements based on the principle of velocity addition.",
+    "prototype_analysis": "In 1887, the Michelson-Morley experiment discovered the constancy of the speed of light.",
+    "broken_rule": "A unified stationary background reference frame exists; light speed shifts due to the observer's relative motion to this background.",
+    "new_rule": "The speed of light remains constant for all observers; measurement baselines shift to spatiotemporal calibration under constant light speed."
+  }
+]

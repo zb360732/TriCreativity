@@ -1,0 +1,16 @@
+{
+  "protocol": "v7_fixed_reference_hierarchical_dimensions",
+  "seed": 20260916,
+  "replicates": 10000,
+  "methods": ["tce", "generic_creativity", "structured_cot", "self_consistency", "self_refine", "tree_of_thought", "direct"],
+  "tasks": {
+    "rat": {"category": "combinational", "dimensions": {"appropriateness": {"accuracy": 1}}},
+    "metaphor": {"category": "combinational", "dimensions": {"appropriateness": {"accuracy": 1}}},
+    "bats": {"category": "combinational", "dimensions": {"appropriateness": {"accuracy": 1}}},
+    "aut": {"category": "exploratory", "empirical_fields": ["fluency", "flexibility", "originality"], "dimensions": {"fluency": {"fluency": 155.9041}, "flexibility": {"flexibility": 37.1296}, "novelty": {"originality": 194.4930}, "appropriateness": {"applicability": 1}}},
+    "neocoder": {"category": "exploratory", "empirical_fields": ["originality"], "dimensions": {"fluency": {"fluency": 1}, "novelty": {"originality": 0.2806}, "appropriateness": {"appropriateness": 1}}},
+    "creative_math": {"category": "exploratory", "dimensions": {"appropriateness": {"correctness": 1}, "novelty": {"coarse_novelty": 1, "fine_novelty": 1}}},
+    "cs4": {"category": "exploratory", "dimensions": {"fluency": {"fluency": 1}, "flexibility": {"flexibility": 1}, "novelty": {"novelty": 5}, "appropriateness": {"appropriateness": 1}}},
+    "transformation": {"category": "transformational", "dimensions": {"novelty": {"novelty": 5}, "appropriateness": {"appropriateness": 5}, "flexibility": {"flexibility": 5}, "fluency": {"fluency": 5}}}
+  }
+}

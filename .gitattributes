@@ -1,0 +1,3 @@
+# Preserve frozen research snapshot bytes across Windows/Linux checkouts.
+# This disables newline conversion, not text diffing.
+* -text

@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "name": "judge_1",
+      "model": "deepseek-v3.2",
+      "api_url": "http://localhost:8001/v1",
+      "api_key": "EMPTY",
+      "api_key_env": "TRICREATIVITY_JUDGE_1_API_KEY"
+    },
+    {
+      "name": "judge_2",
+      "model": "gpt-5.4",
+      "api_url": "http://localhost:8002/v1",
+      "api_key": "EMPTY",
+      "api_key_env": "TRICREATIVITY_JUDGE_2_API_KEY"
+    },
+    {
+      "name": "judge_3",
+      "model": "gemini-3.1-pro-preview",
+      "api_url": "http://localhost:8003/v1",
+      "api_key": "EMPTY",
+      "api_key_env": "TRICREATIVITY_JUDGE_3_API_KEY"
+    }
+  ]
+}

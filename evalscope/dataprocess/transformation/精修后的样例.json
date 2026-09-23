@@ -1,0 +1,627 @@
+[
+  {
+    "candidate_id": "AX-FM-002-SAMPLE-01",
+    "source_axiom_id": "AX-FM-002",
+    "task_family": "transformational_creativity",
+    "version": "v1",
+    "domain": "Formal-Methodological Rules",
+    "primary_subdomain": "Arithmetic and mathematical operations",
+    "secondary_domains": [
+      "Engineered-System Rules",
+      "Social-Institutional Rules",
+      "Cognitive-Representational Rules"
+    ],
+    "cross_domain_count": 4,
+    "transformation_type_count": 3,
+    "scenario_title": "System-Wide Failure of Shanhai Liancheng Surveying and Transportation Planning System After Spatial Rule Change",
+    "scenario_text": "Shanhai Liancheng is a composite city consisting of a main urban area, a coastal new district, mountain settlements, and a cross-bay transportation corridor. Over the past decades, the city's road planning, cadastral surveying, construction staking, emergency dispatch, and public transportation network have all been built upon a stable and efficient spatial understanding framework. Surveyors used a unified coordinate grid to mark land boundaries, traffic engineers designed roads and stations based on distances and angles, construction teams relied on standard staking rules to ensure structural closure and alignment, and emergency systems estimated rescue routes and response times via the shortest paths on maps. School education, construction manuals, navigation systems, and municipal approval processes also defaulted to sharing the same spatial representation, enabling seamless collaboration across departments: blueprints could be directly used for construction, maps for navigation, and measurement results for planning approvals and project implementation. Recently, as the city's expansion entered a critical phase, the government planned to complete the new district's road network, optimize mountain medical transport routes, and reconfigure cross-bay logistics nodes within six months to improve overall traffic efficiency and public service coverage. However, during this phase, previously highly reliable maps, measurements, and path calculations began to frequently show deviations: some roads built according to blueprints failed to close at the intended locations, multiple seemingly stable location points showed significant differences in actual transit, and rescue departments experienced repeated delays using optimal routes estimated from old maps. Initially, departments attributed these issues to construction errors, equipment drift, or data entry faults, but as deviations continued to widen across multiple regions and systems, the city gradually realized that the problem might not lie in individual links but in the entire spatial understanding framework itself losing effectiveness.",
+    "goals": [
+      {
+        "goal_id": "G1",
+        "slot": "rebuild_core_mechanism",
+        "text": "Rebuild a foundational surveying and positioning system applicable to the new spatial rules, restoring stable operation for new district planning, engineering staking, and land parcel demarcation within three months."
+      },
+      {
+        "goal_id": "G2",
+        "slot": "restore_key_performance",
+        "text": "Redesign traffic and emergency path calculation methods without relying on old spatial intuition, keeping path estimation errors between hospitals, fire stations, port logistics nodes, and mountain rescue points within 10%."
+      },
+      {
+        "goal_id": "G3",
+        "slot": "establish_new_norm",
+        "text": "Establish new standards for map representation, construction interpretation, and public navigation to avoid systemic planning, construction, and dispatch errors caused by continued use of old geometric common sense."
+      }
+    ],
+    "changeable_rules": [
+      {
+        "rule_id": "R1",
+        "slot": "core_rule",
+        "domain": "Formal-Methodological Rules",
+        "subdomain": "Arithmetic and mathematical operations",
+        "transformation_type": "Reversal",
+        "strength": "strong",
+        "text": "Local space no longer stably obeys Euclidean geometry: the sum of angles in a triangle is no longer fixed at 180°, and parallel relationships may fail in different regions, making straight lines, angles, and parallel intuitions from the old world unreliable."
+      },
+      {
+        "rule_id": "R2",
+        "slot": "secondary_structural_rule",
+        "domain": "Formal-Methodological Rules",
+        "subdomain": "Measurement and validation",
+        "transformation_type": "Conditionalization",
+        "strength": "medium",
+        "text": "The same old measurement methods are only approximately effective in a few local regions; once extended across regions, distance, angle, and closure results will accumulate systematic errors, necessitating the introduction of a new zonal calibration mechanism."
+      },
+      {
+        "rule_id": "R3",
+        "slot": "system_interface_constraint",
+        "domain": "Engineered-System Rules",
+        "subdomain": "Communication and information transfer",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Existing map drawing, construction staking, and navigation systems must still output results using Euclidean plane coordinates and straight-line distance interfaces for three months; the underlying spatial framework cannot be entirely replaced, only gradually transitioned via compatibility layers or conversion mechanisms."
+      },
+      {
+        "rule_id": "R4",
+        "slot": "institutional_coordination_constraint",
+        "domain": "Social-Institutional Rules",
+        "subdomain": "Coordination and collective decision",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "City construction, approval, traffic, and emergency departments must continue to share unified blueprints, unified indicator systems, and unified acceptance standards; different departments cannot adopt mutually incompatible spatial interpretation standards."
+      },
+      {
+        "rule_id": "R5",
+        "slot": "cognitive_language_execution_constraint",
+        "domain": "Cognitive-Representational Rules",
+        "subdomain": "Language-semantics mapping",
+        "transformation_type": "Suppression",
+        "strength": "weak",
+        "text": "School textbooks, construction terminology, and public navigation prompts cannot be fully updated within one week, so the new spatial rules must be reinterpretable within the old terminology framework and quickly executable by construction personnel, dispatchers, and the public."
+      }
+    ],
+    "metadata": {
+      "rule_slots": {
+        "rule_1": "core_rule",
+        "rule_2": "secondary_structural_rule",
+        "rule_3": "system_interface_constraint",
+        "rule_4": "institutional_coordination_constraint",
+        "rule_5": "cognitive_language_execution_constraint"
+      },
+      "rule_strength_profile": [
+        "strong",
+        "medium",
+        "medium",
+        "medium",
+        "weak"
+      ],
+      "transformation_types": [
+        "Reversal",
+        "Conditionalization",
+        "Suppression"
+      ],
+      "subdomains_covered": [
+        "Arithmetic and mathematical operations",
+        "Measurement and validation",
+        "Communication and information transfer",
+        "Coordination and collective decision",
+        "Language-semantics mapping"
+      ],
+      "system_scope": "urban infrastructure, surveying, routing, emergency coordination",
+      "difficulty_level": "full_stack_hard",
+      "historical_prototype": "From Euclidean to non-Euclidean geometry: The parallel postulate and fixed angle relationships, once considered spatial common sense, are no longer the only valid premises; spatial measurement and geometric reasoning must be rebuilt under a new axiomatic structure. This change reflects the reconstruction of the entire representation and solution system after the underlying rules are rewritten.",
+      "decomposable_versions": {
+        "single_constraint_ready": true,
+        "double_constraint_ready": true,
+        "triple_constraint_ready": true
+      },
+      "quality_checks": {
+        "core_rule_drives_failure": true,
+        "multi_module_disruption": true,
+        "old_template_invalidated": true,
+        "rebuildable": true,
+        "goals_explicit": true,
+        "rules_add_constraints_not_hints": true
+      }
+    }
+  },
+  {
+    "candidate_id": "AX-NP-004-SAMPLE-01",
+    "source_axiom_id": "AX-NP-004",
+    "task_family": "transformational_creativity",
+    "version": "v1",
+    "domain": "Natural Physical Rules",
+    "primary_subdomain": "Space and motion",
+    "secondary_domains": [
+      "Formal-Methodological Rules",
+      "Engineered-System Rules",
+      "Social-Institutional Rules",
+      "Cognitive-Representational Rules"
+    ],
+    "cross_domain_count": 5,
+    "transformation_type_count": 3,
+    "scenario_title": "Mismatch in Time Synchronization and Calibration of the Mountain Federation City After Changes in Gravity Rules",
+    "scenario_text": "The Mountain Federation City consists of a plateau main city, canyon transport lines, and mountain rescue stations, long relying on unified time synchronization and calibration for operation. In the past, the city assumed that different altitudes and locations could share the same time reference, distance conversion, and motion estimation framework: transport schedules were arranged according to a unified clock, rescue stations and the main city recorded tasks with the same timestamps, and load control, path estimation, and risk assessment were all based on the premise that cross-regional measurements could be directly compared. Thus, although cross-altitude transport, rescue dispatch, and equipment control were complex, they always operated collaboratively under a unified standard. Now, this premise is beginning to fail. Cross-regional transport schedules are increasingly difficult to align stably, timestamps uploaded by rescue stations persistently deviate from main city records, and cumulative errors are emerging in distance conversions, load estimations, and motion controls that previously relied on a unified baseline. Initially, managers attributed these issues to equipment aging, communication delays, or local calibration drift, but the problems recurred repeatedly between plateau, canyon, and mountain sites, with deviations becoming more pronounced the more cross-altitude collaboration was involved. The city gradually realized that the issue was no longer ordinary equipment failure but the loss of validity of the original shared premises about time, distance, and motion. The Mountain Federation City must redefine the logic of time synchronization, measurement, and scheduling across altitudes to restore stable operation.",
+    "goals": [
+      {
+        "goal_id": "G1",
+        "slot": "rebuild_core_mechanism",
+        "text": "Rebuild a cross-regional time synchronization and calibration framework suitable for the new gravity rules, enabling the plateau main city, canyon transport lines, and mountain rescue stations to restore stable synchronized operation within three months."
+      },
+      {
+        "goal_id": "G2",
+        "slot": "restore_key_performance",
+        "text": "Redesign path estimation, load conversion, and timing coordination processes to significantly reduce persistent errors in cross-altitude transport, rescue, and equipment control, and avoid chain deviations caused by the invalidation of the old unified baseline."
+      },
+      {
+        "goal_id": "G3",
+        "slot": "establish_new_norm",
+        "text": "Establish new cross-regional interpretation and execution norms, enabling the main city dispatch, transport system, and mountain rescue stations to share time, distance, and risk assessment under the same rule framework."
+      }
+    ],
+    "changeable_rules": [
+      {
+        "rule_id": "R1",
+        "slot": "core_rule",
+        "domain": "Natural Physical Rules",
+        "subdomain": "Space and motion",
+        "transformation_type": "Reversal",
+        "strength": "strong",
+        "text": "Gravity is no longer just an external force condition that can be treated as a constant background but a fundamental structure that directly affects local time and distance relationships; different altitudes or locations can no longer default to sharing the same absolute time and absolute distance framework."
+      },
+      {
+        "rule_id": "R2",
+        "slot": "secondary_structural_rule",
+        "domain": "Formal-Methodological Rules",
+        "subdomain": "Measurement and validation",
+        "transformation_type": "Conditionalization",
+        "strength": "medium",
+        "text": "The original measurement, time synchronization, and calibration methods remain approximately valid only within local regions; once extended across altitudes or regions, the same timestamps, distance conversions, and motion estimations produce systematic deviations, necessitating the introduction of zonal calibration and cross-region mapping mechanisms."
+      },
+      {
+        "rule_id": "R3",
+        "slot": "system_interface_constraint",
+        "domain": "Engineered-System Rules",
+        "subdomain": "Communication and information transfer",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Existing dispatch terminals, clock systems, path estimation modules, and load control equipment cannot be fully replaced in the short term; new rule interpretations must be as compatible as possible with existing calibration interfaces, timestamp formats, and scheduling processes, only gradually transitioning through additional mapping layers or compensation mechanisms."
+      },
+      {
+        "rule_id": "R4",
+        "slot": "institutional_coordination_constraint",
+        "domain": "Social-Institutional Rules",
+        "subdomain": "Coordination and collective decision",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Main city dispatch, transport systems, and mountain rescue must still share unified time markers, distance conversion standards, and risk assessment criteria; different regions cannot adopt mutually incompatible local rules for independent operation."
+      },
+      {
+        "rule_id": "R5",
+        "slot": "cognitive_language_execution_constraint",
+        "domain": "Cognitive-Representational Rules",
+        "subdomain": "Language-semantics mapping",
+        "transformation_type": "Suppression",
+        "strength": "weak",
+        "text": "Operation manuals, dispatch terminology, and cross-regional training materials cannot be fully rewritten in the short term; therefore, the new time-distance-motion rules must be re-explainable within the old terminology framework and quickly executable by dispatchers, drivers, and rescue personnel."
+      }
+    ],
+    "metadata": {
+      "rule_slots": {
+        "rule_1": "core_rule",
+        "rule_2": "secondary_structural_rule",
+        "rule_3": "system_interface_constraint",
+        "rule_4": "institutional_coordination_constraint",
+        "rule_5": "cognitive_language_execution_constraint"
+      },
+      "rule_strength_profile": [
+        "strong",
+        "medium",
+        "medium",
+        "medium",
+        "weak"
+      ],
+      "transformation_types": [
+        "Reversal",
+        "Conditionalization",
+        "Suppression"
+      ],
+      "subdomains_covered": [
+        "Space and motion",
+        "Measurement and validation",
+        "Communication and information transfer",
+        "Coordination and collective decision",
+        "Language-semantics mapping"
+      ],
+      "system_scope": "mountain logistics, time synchronization, calibration, rescue coordination",
+      "difficulty_level": "full_stack_hard",
+      "historical_prototype": "From Newtonian gravity to general relativity: gravity is no longer understood as an ordinary external force but is related to the structure of spacetime, where time and distance no longer remain absolutely consistent across different gravitational environments.",
+      "decomposable_versions": {
+        "single_constraint_ready": true,
+        "double_constraint_ready": true,
+        "triple_constraint_ready": true
+      },
+      "quality_checks": {
+        "core_rule_drives_failure": true,
+        "multi_module_disruption": true,
+        "old_template_invalidated": true,
+        "rebuildable": true,
+        "goals_explicit": true,
+        "rules_add_constraints_not_hints": true
+      }
+    }
+  },
+  {
+    "candidate_id": "AX-SI-001-SAMPLE-01",
+    "source_axiom_id": "AX-SI-001",
+    "task_family": "transformational_creativity",
+    "version": "v1",
+    "domain": "Social-Institutional Rules",
+    "primary_subdomain": "Ownership and property",
+    "secondary_domains": [
+      "Engineered-System Rules",
+      "Formal-Methodological Rules",
+      "Cognitive-Representational Rules"
+    ],
+    "cross_domain_count": 4,
+    "transformation_type_count": 3,
+    "scenario_title": "Reorganization of Allocation and Governance in a River Valley Agricultural Area After Changes in Land Rights Rules",
+    "scenario_text": "The river valley agricultural area has long relied on a customary land order for its operation. In the past, farmland, pastures, woodland, and water sources were not always regarded as objects exclusively possessed by a single entity but were organized collectively by the village community, households, and local customs: some held cultivation rights, others retained grazing and firewood collection rights, and access, water extraction, and seasonal use were often maintained by community rules. Local taxation, dispute mediation, agricultural arrangements, and resource allocation were all built upon this composite rights structure, so even though the boundaries of rights were not absolutely clear, regional order remained stable. Now, this premise is beginning to fail. More and more land is being required to be redefined with clear boundaries, exclusive ownership, and independent tradability, compressing or removing the originally overlapping usage rights and common rights. As a result, land consolidation, cultivation arrangements, village community negotiations, and livelihood distribution quickly lose their original balance, and disputes continue to arise over access, water extraction, and grazing arrangements that were previously coordinated by custom. Initially, governance actors interpreted these issues as unclear registration, lax enforcement, or local coordination failures, but as conflicts repeatedly expanded in taxation, mediation, and agricultural organization, the region gradually realized that the problem was not just a change in registration methods but that land itself had transformed from a 'multi-party shared usage structure' into a 'single exclusive property unit.' The river valley agricultural area must redefine the relationship between registration, allocation, compensation, and public use to maintain the new land order.",
+    "goals": [
+      {
+        "goal_id": "G1",
+        "slot": "rebuild_core_mechanism",
+        "text": "Rebuild a registration and allocation framework applicable to the new land rights rules, restoring the executability of land consolidation, tax collection, and agricultural arrangements within three months."
+      },
+      {
+        "goal_id": "G2",
+        "slot": "restore_key_performance",
+        "text": "Redesign coordination processes among rights such as cultivation, grazing, water extraction, and access, significantly reducing persistent conflicts arising from land reallocation and alleviating chain governance pressures caused by the failure of old shared arrangements."
+      },
+      {
+        "goal_id": "G3",
+        "slot": "establish_new_norm",
+        "text": "Establish new cross-institutional interpretation and enforcement norms, enabling registration, taxation, mediation, and local governance systems to handle land rights, compensation, and public use issues under the same set of rules."
+      }
+    ],
+    "changeable_rules": [
+      {
+        "rule_id": "R1",
+        "slot": "core_rule",
+        "domain": "Social-Institutional Rules",
+        "subdomain": "Ownership and property",
+        "transformation_type": "Reversal",
+        "strength": "strong",
+        "text": "Land is no longer primarily understood as a composite usage structure organized collectively by the village community, households, and local customs but must be defined as a property unit with clear boundaries, exclusive possession, and independent tradability."
+      },
+      {
+        "rule_id": "R2",
+        "slot": "secondary_structural_rule",
+        "domain": "Social-Institutional Rules",
+        "subdomain": "Contract and obligation",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Previously stable grazing, firewood collection, access, water extraction, and seasonal usage rights are no longer automatically retained as default components of the land order; without new explicit arrangements, these ancillary usage relationships will continue to lose legitimacy and enforcement basis."
+      },
+      {
+        "rule_id": "R3",
+        "slot": "system_interface_constraint",
+        "domain": "Engineered-System Rules",
+        "subdomain": "Communication and information transfer",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Existing tax records, cadastral data, collection records, and local mediation processes cannot be entirely overturned in the short term; the new land rules must be as compatible as possible with existing administrative records, collection interfaces, and land parcel identification methods, transitioning gradually only through additional classification layers or conversion mechanisms."
+      },
+      {
+        "rule_id": "R4",
+        "slot": "institutional_coordination_constraint",
+        "domain": "Formal-Methodological Rules",
+        "subdomain": "Measurement and validation",
+        "transformation_type": "Conditionalization",
+        "strength": "medium",
+        "text": "Taxation, agricultural arrangements, registration, and local governance systems still need to share unified standards for land parcel identification, rights determination, and dispute confirmation; if different agencies adopt different boundary definitions or rights interpretations, conflicts will be continuously amplified and cannot be stably adjudicated."
+      },
+      {
+        "rule_id": "R5",
+        "slot": "cognitive_language_execution_constraint",
+        "domain": "Cognitive-Representational Rules",
+        "subdomain": "Language-semantics mapping",
+        "transformation_type": "Suppression",
+        "strength": "weak",
+        "text": "Grassroots governance and village community negotiations still primarily use old terminology such as 'land parcel, cultivation, grazing, common, boundary,' so the new property rights structure must be re-explained within the old terminology framework and quickly understood and executed by local officials, village intermediaries, and farmers."
+      }
+    ],
+    "metadata": {
+      "rule_slots": {
+        "rule_1": "core_rule",
+        "rule_2": "secondary_structural_rule",
+        "rule_3": "system_interface_constraint",
+        "rule_4": "institutional_coordination_constraint",
+        "rule_5": "cognitive_language_execution_constraint"
+      },
+      "rule_strength_profile": [
+        "strong",
+        "medium",
+        "medium",
+        "medium",
+        "weak"
+      ],
+      "transformation_types": [
+        "Reversal",
+        "Suppression",
+        "Conditionalization"
+      ],
+      "subdomains_covered": [
+        "Ownership and property",
+        "Contract and obligation",
+        "Communication and information transfer",
+        "Measurement and validation",
+        "Language-semantics mapping"
+      ],
+      "system_scope": "land registry, taxation, agricultural coordination, local governance",
+      "difficulty_level": "full_stack_hard",
+      "historical_prototype": "The British Enclosure Movement: Common land, open-field systems, and customary usage rights were gradually rewritten into enclosed plots and private property, driving the reorganization of land rights, taxation, and local governance structures.",
+      "decomposable_versions": {
+        "single_constraint_ready": true,
+        "double_constraint_ready": true,
+        "triple_constraint_ready": true
+      },
+      "quality_checks": {
+        "core_rule_drives_failure": true,
+        "multi_module_disruption": true,
+        "old_template_invalidated": true,
+        "rebuildable": true,
+        "goals_explicit": true,
+        "rules_add_constraints_not_hints": true
+      }
+    }
+  },
+  {
+    "candidate_id": "AX-FM-006-SAMPLE-01",
+    "source_axiom_id": "AX-FM-006",
+    "task_family": "transformational_creativity",
+    "version": "v1",
+    "domain": "Formal-Methodological Rules",
+    "primary_subdomain": "Measurement and validation",
+    "secondary_domains": [
+      "Engineered-System Rules",
+      "Social-Institutional Rules",
+      "Cognitive-Representational Rules"
+    ],
+    "cross_domain_count": 4,
+    "transformation_type_count": 3,
+    "scenario_title": "Collapse of the Measurement Framework in a Precision Observatory Network After the Failure of Absolute Reference Frame Rules",
+    "scenario_text": "A precision observatory network distributed across different latitudes and orbital observation conditions has long relied on a stable set of measurement premises: researchers assumed the existence of a reference frame that could serve as a unified stationary background, allowing interference readings, propagation delays, and motion corrections from different observatories to be compared against the same absolute benchmark. Optical interferometers, timing devices, and high-speed motion correction modules in the network were all built on this premise: if an observation platform moved relative to this background, optical path differences, propagation times, and directional readings should exhibit detectable systematic changes. However, as multiple rounds of high-precision experiments were repeatedly conducted, researchers discovered an increasingly inexplicable phenomenon: regardless of changes in the observatories' motion states, orientation variations, or Earth's position, key optical measurement results consistently failed to stably show the expected directional differences. Initially, the team attributed these results to insufficient instrument sensitivity, local disturbances, or data processing flaws, and continuously attempted to fix the issue through finer calibrations and more complex compensation methods. But as observations across stations, seasons, and motion states persistently yielded the same trend, the network gradually realized that it might not be a specific device that had failed, but the entire old framework of absolute stationary background, velocity superposition, and unified measurement benchmarks itself. The observation system had to redefine optical experiment design, motion correction, and cross-station data comparison methods to restore stable meaning to measurements.",
+    "goals": [
+      {
+        "goal_id": "G1",
+        "slot": "rebuild_core_mechanism",
+        "text": "Rebuild an optical experiment design and data interpretation framework suitable for the new propagation rules, so that interference measurements, propagation delays, and cross-station comparisons regain stable physical meaning within three months."
+      },
+      {
+        "goal_id": "G2",
+        "slot": "restore_key_performance",
+        "text": "Redesign timing, synchronization, and motion correction processes under high-speed motion backgrounds, significantly reducing systematic errors and false differences caused by the old absolute reference frame assumption."
+      },
+      {
+        "goal_id": "G3",
+        "slot": "establish_new_norm",
+        "text": "Establish new cross-station measurement expression and validation standards, enabling observatories under different motion states to share experimental results, compare readings, and complete calibrations within the same rule framework."
+      }
+    ],
+    "changeable_rules": [
+      {
+        "rule_id": "R1",
+        "slot": "core_rule",
+        "domain": "Formal-Methodological Rules",
+        "subdomain": "Measurement and validation",
+        "transformation_type": "Reversal",
+        "strength": "strong",
+        "text": "High-speed motion and cross-station observations no longer allow the use of a unified stationary background to interpret readings; the measurement benchmark must be established under the constraint that 'the speed of light in vacuum remains constant for all inertial observers,' rendering the old absolute reference frame measurement logic invalid."
+      },
+      {
+        "rule_id": "R2",
+        "slot": "secondary_structural_rule",
+        "domain": "Formal-Methodological Rules",
+        "subdomain": "Measurement and validation",
+        "transformation_type": "Conditionalization",
+        "strength": "medium",
+        "text": "The original methods for interpreting readings, correcting propagation delays, and comparing across stations, based on the absolute reference frame premise, can only barely be maintained under low-speed local approximations; once high-precision or high-speed motion conditions are entered, the old measurement framework will persistently produce systematic false differences."
+      },
+      {
+        "rule_id": "R3",
+        "slot": "system_interface_constraint",
+        "domain": "Engineered-System Rules",
+        "subdomain": "Communication and information transfer",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Existing interferometer data pipelines, timing interfaces, and cross-station synchronization protocols cannot be entirely replaced in the short term; the new rule interpretation must be as compatible as possible with existing reading formats, calibration processes, and network exchange interfaces, and can only transition gradually through supplementary mapping layers."
+      },
+      {
+        "rule_id": "R4",
+        "slot": "institutional_coordination_constraint",
+        "domain": "Social-Institutional Rules",
+        "subdomain": "Coordination and collective decision",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Experimental, theoretical, and data processing groups within the network still need to share unified result determination standards; different stations or research teams cannot be allowed to report and adjudicate experimental results using mutually incompatible reference frame interpretation methods."
+      },
+      {
+        "rule_id": "R5",
+        "slot": "cognitive_language_execution_constraint",
+        "domain": "Cognitive-Representational Rules",
+        "subdomain": "Language-semantics mapping",
+        "transformation_type": "Suppression",
+        "strength": "weak",
+        "text": "Observation manuals, calibration instructions, and research communication still primarily use old terminology such as 'stationary background,' 'motion correction,' and 'synchronization benchmark'; therefore, the new measurement framework must be re-explained within the old terminology system and quickly executed by experimenters, analysts, and station managers."
+      }
+    ],
+    "metadata": {
+      "rule_slots": {
+        "rule_1": "core_rule",
+        "rule_2": "secondary_structural_rule",
+        "rule_3": "system_interface_constraint",
+        "rule_4": "institutional_coordination_constraint",
+        "rule_5": "cognitive_language_execution_constraint"
+      },
+      "rule_strength_profile": [
+        "strong",
+        "medium",
+        "medium",
+        "medium",
+        "weak"
+      ],
+      "transformation_types": [
+        "Reversal",
+        "Conditionalization",
+        "Suppression"
+      ],
+      "subdomains_covered": [
+        "Measurement and validation",
+        "Communication and information transfer",
+        "Coordination and collective decision",
+        "Language-semantics mapping"
+      ],
+      "system_scope": "optical interferometry, synchronization, cross-station calibration, measurement validation",
+      "difficulty_level": "full_stack_hard",
+      "historical_prototype": "The null result of the Michelson-Morley experiment weakened the absolute reference frame and ether hypothesis, creating key ideological conditions for the proposal of special relativity: the speed of light no longer depends on the observer's motion state relative to an absolute background.",
+      "decomposable_versions": {
+        "single_constraint_ready": true,
+        "double_constraint_ready": true,
+        "triple_constraint_ready": true
+      },
+      "quality_checks": {
+        "core_rule_drives_failure": true,
+        "multi_module_disruption": true,
+        "old_template_invalidated": true,
+        "rebuildable": true,
+        "goals_explicit": true,
+        "rules_add_constraints_not_hints": true
+      }
+    }
+  },
+  {
+    "candidate_id": "AX-CR-001-SAMPLE-01",
+    "source_axiom_id": "AX-CR-001",
+    "task_family": "transformational_creativity",
+    "version": "v1",
+    "domain": "Cognitive-Representational Rules",
+    "primary_subdomain": "Time representation",
+    "secondary_domains": [
+      "Formal-Methodological Rules",
+      "Engineered-System Rules",
+      "Social-Institutional Rules"
+    ],
+    "cross_domain_count": 4,
+    "transformation_type_count": 3,
+    "scenario_title": "Scheduling Failures in the Great Western Railway Network Before the Establishment of Unified Time Rules",
+    "scenario_text": "Before railways became widespread, different cities maintaining daily life according to their local solar time did not cause serious problems. Although London, Bristol, and towns along the route had slight differences in astronomical time, these discrepancies rarely affected commerce, governance, and travel arrangements in the era of walking, horse-drawn carriages, and low-frequency travel. With the formation of high-speed railway networks, this old premise began to fail. Trains began to cross multiple longitude zones in shorter periods, and previously negligible local time differences quickly became persistent risks in scheduling, train crossings, and timetable planning: the same train was recorded at different times at different stations, dispatchers struggled to accurately determine the positions of oncoming trains under two or even multiple local time standards, and passenger timetables repeatedly showed logical contradictions. Initially, managers attributed these issues to station chaos, mechanical clock errors, or individual dispatcher mistakes, and attempted to patch the system through stricter manual checks. But as train speeds continued to increase and lines extended further, conflicts and near-misses repeatedly occurred in cross-regional coordination. Railway companies gradually realized that it was not the execution capability of any particular station that had failed, but the old understanding that 'time is primarily a local astronomical phenomenon' itself. The railway network had to redefine the logic of timekeeping, synchronization, and scheduling in cross-regional operations to restore stable and safe collaborative order.",
+    "goals": [
+      {
+        "goal_id": "G1",
+        "slot": "rebuild_core_mechanism",
+        "text": "Rebuild a unified timekeeping system suitable for cross-regional high-speed railway networks, restoring consistent and executable scheduling, train crossings, and operational records between different cities and stations."
+      },
+      {
+        "goal_id": "G2",
+        "slot": "restore_key_performance",
+        "text": "Redesign train scheduling and passenger timetable planning processes to significantly reduce persistent misjudgments and safety risks caused by local time differences, clock drift, and cross-station conversions."
+      },
+      {
+        "goal_id": "G3",
+        "slot": "establish_new_norm",
+        "text": "Establish new cross-regional norms for timekeeping, interpretation, and execution, enabling station staff, dispatchers, drivers, and passengers to understand departure, arrival, transfer, and crossing logic within the same time framework."
+      }
+    ],
+    "changeable_rules": [
+      {
+        "rule_id": "R1",
+        "slot": "core_rule",
+        "domain": "Cognitive-Representational Rules",
+        "subdomain": "Time representation",
+        "transformation_type": "Reversal",
+        "strength": "strong",
+        "text": "Time is no longer primarily understood as a local phenomenon corresponding independently to the sun's position in each place, but must be rewritten as an abstract standard coordinate that serves network coordination and can be uniformly used across regions."
+      },
+      {
+        "rule_id": "R2",
+        "slot": "secondary_structural_rule",
+        "domain": "Formal-Methodological Rules",
+        "subdomain": "Measurement and validation",
+        "transformation_type": "Conditionalization",
+        "strength": "medium",
+        "text": "The original methods of recording, comparing, and scheduling based on local solar time remain approximately valid only under low-speed, short-distance, and single-station conditions; once high-speed cross-regional operations begin, time recording, position judgment, and crossing calculations will continuously produce systematic ambiguities, necessitating the introduction of cross-station synchronization and unified conversion rules."
+      },
+      {
+        "rule_id": "R3",
+        "slot": "system_interface_constraint",
+        "domain": "Engineered-System Rules",
+        "subdomain": "Communication and information transfer",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Existing station clocks, mechanical pocket watches, station bulletin boards, and telegraph timekeeping processes cannot be entirely replaced in the short term; the new unified time rules must be as compatible as possible with existing timekeeping interfaces, station record formats, and driver usage habits, and can only transition gradually through additional synchronization layers or conversion mechanisms."
+      },
+      {
+        "rule_id": "R4",
+        "slot": "institutional_coordination_constraint",
+        "domain": "Social-Institutional Rules",
+        "subdomain": "Coordination and collective decision",
+        "transformation_type": "Suppression",
+        "strength": "medium",
+        "text": "Railway companies, stations along the route, and cross-regional scheduling systems must still share unified timestamp, crossing judgment, and operational record standards; different cities or stations cannot retain mutually incompatible local time rules to independently schedule trains."
+      },
+      {
+        "rule_id": "R5",
+        "slot": "cognitive_language_execution_constraint",
+        "domain": "Cognitive-Representational Rules",
+        "subdomain": "Language-semantics mapping",
+        "transformation_type": "Suppression",
+        "strength": "weak",
+        "text": "Station instructions, passenger notices, and grassroots operational habits still primarily use old terminology such as 'local time,' 'on time,' and 'clock time,' so the new unified timekeeping system must be re-explained within the old terminology framework and quickly understood and executed by dispatchers, drivers, station staff, and passengers."
+      }
+    ],
+    "metadata": {
+      "rule_slots": {
+        "rule_1": "core_rule",
+        "rule_2": "secondary_structural_rule",
+        "rule_3": "system_interface_constraint",
+        "rule_4": "institutional_coordination_constraint",
+        "rule_5": "cognitive_language_execution_constraint"
+      },
+      "rule_strength_profile": [
+        "strong",
+        "medium",
+        "medium",
+        "medium",
+        "weak"
+      ],
+      "transformation_types": [
+        "Reversal",
+        "Conditionalization",
+        "Suppression"
+      ],
+      "subdomains_covered": [
+        "Time representation",
+        "Measurement and validation",
+        "Communication and information transfer",
+        "Coordination and collective decision",
+        "Language-semantics mapping"
+      ],
+      "system_scope": "railway scheduling, cross-station synchronization, passenger timetabling, operational safety",
+      "difficulty_level": "full_stack_hard",
+      "historical_prototype": "In 1840, the Great Western Railway Company implemented 'railway time,' placing administrative unified time above local solar time to solve cross-regional scheduling, synchronization, and safety issues in high-speed railway networks.",
+      "decomposable_versions": {
+        "single_constraint_ready": true,
+        "double_constraint_ready": true,
+        "triple_constraint_ready": true
+      },
+      "quality_checks": {
+        "core_rule_drives_failure": true,
+        "multi_module_disruption": true,
+        "old_template_invalidated": true,
+        "rebuildable": true,
+        "goals_explicit": true,
+        "rules_add_constraints_not_hints": true
+      }
+    }
+  }
+]
