@@ -1,4 +1,4 @@
-"""Offline V7 composites and source-cluster method analysis; never calls models.
+"""Offline V7 task-equal scores and source-cluster method analysis.
 
 The statistical functions follow the manuscript's frozen analysis. Inputs are
 explicit, complete scored records; malformed/missing scores fail validation.
@@ -7,6 +7,7 @@ See docs/ANALYSIS.md for the JSON schema and aggregation boundaries.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import math
@@ -59,18 +60,60 @@ def composite(metrics, spec):
     return {"dimensions": dimensions, "composite": sum(dimensions.values()) / len(dimensions)}
 
 
+def comparison_specs(config, comparison, aut_rounds):
+    profiles = config["normalization_profiles"]
+    if comparison not in profiles:
+        raise ValueError(f"Unknown comparison: {comparison}; choose {sorted(profiles)}")
+    profile = profiles[comparison]
+    if aut_rounds != profile["aut_rounds"]:
+        raise ValueError(f"{comparison} comparison requires aut_rounds={profile['aut_rounds']!r}")
+    specs = copy.deepcopy(config["tasks"])
+    for task, overrides in profile["reference_divisors"].items():
+        if task not in specs:
+            continue
+        for field, divisor in overrides.items():
+            if field not in fields(specs[task]) or numeric(divisor, "reference divisor") <= 0:
+                raise ValueError(f"Invalid reference divisor for {task}/{field}")
+            for dimension in specs[task]["dimensions"].values():
+                if field in dimension:
+                    dimension[field] = divisor
+    return specs
+
+
+def score_summary(result, entity_key="model"):
+    """Average unrounded task composites, giving each task the same weight."""
+    overall = {entity: sum(t["composite"] for t in tasks.values()) / len(tasks)
+               for entity, tasks in result.items()}
+    rows = []
+    for entity, tasks in result.items():
+        value = overall[entity]
+        rank = 1 + sum(v > value for v in overall.values()) + .5 * (sum(v == value for v in overall.values()) - 1)
+        rows.append({entity_key: entity, "overall": value, "overall_rank": rank,
+                     "task_scores": {task: item["composite"] for task, item in tasks.items()}})
+    return sorted(rows, key=lambda row: -row["overall"])
+
+
+def normalization_metadata(specs, comparison):
+    return {"comparison": comparison, "overall": "arithmetic mean of unrounded task composites",
+            "task_weight": 1 / len(specs), "task_count": len(specs),
+            "reference_divisors": {task: {field: divisor for group in spec["dimensions"].values()
+                                           for field, divisor in group.items()} for task, spec in specs.items()}}
+
+
 def composites(payload, config):
-    if payload.get("aut_rounds") != "cumulative":
-        raise ValueError("Model composites require aut_rounds='cumulative'")
-    models = payload.get("models")
+    comparison = payload.get("comparison", "models")
+    specs = comparison_specs(config, comparison, payload.get("aut_rounds"))
+    mapping_key = "models" if comparison == "models" else "methods"
+    models = payload.get(mapping_key)
     if not isinstance(models, dict) or not models:
-        raise ValueError("Provide a nonempty models mapping")
+        raise ValueError(f"Provide a nonempty {mapping_key} mapping")
     result = {}
     for model, tasks in models.items():
-        if set(tasks) != set(config["tasks"]):
-            raise ValueError(f"{model}: all eight tasks are required")
-        result[model] = {task: composite(tasks[task], spec) for task, spec in config["tasks"].items()}
-    return {"protocol": config["protocol"], "models": result}
+        if set(tasks) != set(specs):
+            raise ValueError(f"{model}: all {len(specs)} configured tasks are required")
+        result[model] = {task: composite(tasks[task], spec) for task, spec in specs.items()}
+    return {"protocol": config["protocol"], "normalization": normalization_metadata(specs, comparison),
+            mapping_key: result, "score_summary": score_summary(result, mapping_key[:-1])}
 
 
 def cluster_id(task, key, meta):
@@ -257,11 +300,16 @@ def methods_analysis(payload, config, reps, seed):
     import numpy as np
     loaded = validate_records(payload, config)
     methods = config["methods"]
+    specs = comparison_specs(config, "methods", payload.get("aut_rounds"))
+    normalized = {method: {} for method in methods}
     rank_sum = np.zeros((reps, len(methods)))
     points, effects, coverage = [], [], []
     for ti, (task, spec) in enumerate(config["tasks"].items()):
         dims = fields(spec)
         ci = prepare(task, methods, loaded[task], dims)
+        for mi, method in enumerate(methods):
+            native = dict(zip(dims, ci["point"][mi].tolist()))
+            normalized[method][task] = composite(native, specs[task])
         pi = prepare(task, ["tce", "direct"], loaded[task], dims)
         cb = bootstrap(task, ci, np.random.default_rng(seed + ti), reps)
         rank_sum += rankdata(-cb, axis=1).sum(axis=2)
@@ -284,7 +332,9 @@ def methods_analysis(payload, config, reps, seed):
         low, high = np.quantile(rank_boot[:, j], [.025, .975])
         category_ranks = [np.mean([p["ranks"][method] for p in points if config["tasks"][p["task"]]["category"] == category]) for category in categories]
         summaries.append({"method": method, "mean_rank": float(np.mean([p["ranks"][method] for p in points])), "ci_low": float(low), "ci_high": float(high), "bootstrap_lowest_including_ties": float(winners[:, j].mean()), "bootstrap_unique_lowest": float((winners[:, j] & unique).mean()), "equal_task_rank": float(np.mean([r[method] for r in task_ranks.values()])), "equal_category_rank": float(np.mean(category_ranks)), "leave_one_task_out": {task: float(np.mean([p["ranks"][method] for p in points if p["task"] != task])) for task in config["tasks"]}})
-    return {"protocol": config["protocol"], "seed": seed, "replicates": reps, "fdr_family": len(effects), "pair_test": "two-sided source-cluster method-label permutation; +1 correction", "point_matrix": points, "paired_effects": effects, "rank_summary": sorted(summaries, key=lambda r: r["mean_rank"]), "task_ranks": task_ranks, "coverage": coverage, "source_files": payload.get("source_files", [])}
+    return {"protocol": config["protocol"], "normalization": normalization_metadata(specs, "methods"),
+            "score_summary": score_summary(normalized, "method"), "normalized_scores": normalized,
+            "seed": seed, "replicates": reps, "fdr_family": len(effects), "pair_test": "two-sided source-cluster method-label permutation; +1 correction", "point_matrix": points, "paired_effects": effects, "rank_summary": sorted(summaries, key=lambda r: r["mean_rank"]), "task_ranks": task_ranks, "coverage": coverage, "source_files": payload.get("source_files", [])}
 
 
 def main():

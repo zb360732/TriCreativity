@@ -1,5 +1,17 @@
 {
-  "protocol": "v7_fixed_reference_hierarchical_dimensions",
+  "protocol": "v7_fixed_reference_hierarchical_dimensions_equal_tasks",
+  "overall_aggregation": "mean_of_unrounded_task_composites",
+  "normalization_profiles": {
+    "models": {"aut_rounds": "cumulative", "reference_divisors": {}},
+    "methods": {
+      "aut_rounds": "first",
+      "reference_divisors": {"aut": {"fluency": 39.54794520547945, "flexibility": 21.78549661328948, "originality": 75.04058313369751}}
+    },
+    "budget_controls": {
+      "aut_rounds": "first",
+      "reference_divisors": {"aut": {"fluency": 39.54794520547945, "flexibility": 21.78549661328948, "originality": 75.04058313369751}}
+    }
+  },
   "seed": 20260916,
   "replicates": 10000,
   "methods": ["tce", "generic_creativity", "structured_cot", "self_consistency", "self_refine", "tree_of_thought", "direct"],

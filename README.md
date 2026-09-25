@@ -2,7 +2,7 @@
 
 Anonymous review access: [Browse the code and data](https://anonymous.4open.science/r/TriCreativity-5635/README.md).
 
-TriCreativity evaluates combinational, exploratory, and transformational creativity through task-specific metrics. This repository contains the custom benchmark adapters, scoring prompts, the Transformation dataset, and the Taxonomy-Guided Creativity Elicitation (TCE) reference workflow with generic reasoning baselines.
+TriCreativity evaluates combinational, exploratory, and transformational creativity through task-specific metrics. This repository contains the custom benchmark adapters, scoring prompts, the Counterfactual Transformation (CFT) dataset, and the Taxonomy-Guided Creativity Elicitation (TCE) method with generic reasoning baselines. The task ID `transformation` is retained in the code.
 
 This is a **curated research snapshot for anonymous review**, not the complete upstream EvalScope distribution. Historical implementation names such as `triskill` and `triskill_full` are retained for compatibility; they refer to the TCE implementation, not a separate paper contribution.
 
@@ -79,7 +79,7 @@ For other tasks, prepare their external assets before running the same wrapper. 
 
 ## Analyze and package results
 
-The offline [analysis entry point](docs/ANALYSIS.md) computes the manuscript's fixed-reference task composites and 21-endpoint method ranks, paired source-cluster bootstrap intervals, permutation tests, and joint Benjamini–Hochberg adjustment. Statistical analysis uses a separate NumPy-only dependency file; no model service is needed. Original scored records must be supplied by the experiment owner.
+The offline [analysis entry point](docs/ANALYSIS.md) computes normalized dimension and task scores and **Overall: the equal-weight mean of eight unrounded task composites**. Separate profiles cover the 11-model table, the elicitation-method table, and the call-budget controls, including their AUT references. Supplementary outputs include 21-field mean ranks, paired source-cluster intervals, permutation tests, and joint Benjamini–Hochberg adjustment. Statistical analysis uses a NumPy-only dependency file; original scored records are supplied as inputs.
 
 The [anonymous-release checklist](docs/ANONYMOUS_RELEASE.md) covers publishing and includes a checked ZIP builder. Local parsing and call-accounting fixes apply to new runs; they do not rewrite historical results.
 

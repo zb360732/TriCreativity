@@ -1,6 +1,6 @@
 # Offline paper analysis
 
-`scripts/analyze_paper.py` implements the V7 task-composite equations and the 21-endpoint method analysis. It operates on supplied scores, writes a new JSON file, and records SHA-256 hashes of its input, configuration, and source. It does not call a model or modify existing reports.
+`scripts/analyze_paper.py` implements V7 normalized task scores and **Overall**, the equal-weight mean of the eight unrounded task composites. It also reports supplementary native-field ranks and source-cluster statistics. It operates offline on supplied scores and writes a new JSON file with input, configuration, and source hashes.
 
 ## Environment and tests
 
@@ -11,11 +11,11 @@ python -m pip install -r requirements-analysis.txt
 python -m unittest discover -s tests -p test_paper_analysis.py -v
 ```
 
-All 12 tests use synthetic data, including the actual AUT review metadata shape. Five statistical tests are explicitly skipped if NumPy is unavailable; install it to run the full suite.
+All 18 tests use synthetic data, including the actual AUT review metadata shape. Install NumPy to run all six statistical tests as well as the twelve standard-library tests.
 
 ## Model task composites
 
-The input is a JSON object containing `aut_rounds: "cumulative"` and `models`. Each model maps all eight task IDs to their native aggregate fields. Required task and field names appear in `configs/paper_analysis_v7.json`. For example, the CreativeMath portion of a model is:
+For the 11-model comparison (Table 2), the input contains `comparison: "models"`, `aut_rounds: "cumulative"`, and `models`. The comparison defaults to `models` for existing inputs. Each model maps all eight task IDs to their native aggregate fields. Required task and field names appear in `configs/paper_analysis_v7.json`. For example, the CreativeMath portion of a model is:
 
 ```json
 "creative_math": {"correctness": 0.8, "coarse_novelty": 0.4, "fine_novelty": 0.2}
@@ -28,6 +28,43 @@ python scripts/analyze_paper.py composites --input model_aggregates.json --outpu
 ```
 
 Ratios use divisor 1; Transformation and CS4 novelty use 5. AUT fluency/flexibility/originality use 155.9041/37.1296/194.4930; NeoCoder new-technique count uses 0.2806. Fields are averaged within dimensions before equally averaging supported dimensions. Zero stays zero and future values above empirical references are not clipped. Fixed-bound fields outside their valid ranges are rejected, as are missing fields, derived aliases, non-finite scores, and mixed task sets.
+
+The output retains per-model dimension and task scores in `models`. Its `score_summary` is sorted by descending `overall` and includes `task_scores` and a supplementary `overall_rank` (average rank for exact ties). Overall is computed from full-precision task scores before display rounding; each task has weight `1/8`, regardless of its number of metrics or samples.
+
+## Method and budget-control aggregate scores
+
+The same `composites` command accepts already aggregated method scores for Tables 3 and 4. Use a `methods` mapping instead of `models`, `aut_rounds: "first"`, and the corresponding `comparison`:
+
+| Comparison | Paper table | AUT fluency / flexibility / originality divisors |
+| --- | --- | --- |
+| `models` | 2 | 155.9041 / 37.1296 / 194.4930 |
+| `methods` | 3 | 39.547945 / 21.785497 / 75.040583 |
+| `budget_controls` | 4 | Same fixed references as `methods` |
+
+The configuration preserves full-precision method divisors. All other field mappings and divisors are shared. The budget-control profile uses the method-table references; it does not refit scales to the four controls or their sample subset. Supply the native aggregates for that comparison's common evaluation items. AUT uses first-round, top-decile originality and CS4 uses story-first means.
+
+For example, the input envelope for Table 4 is:
+
+```json
+{
+  "comparison": "budget_controls",
+  "aut_rounds": "first",
+  "methods": {
+    "tce": {},
+    "best_of_n": {},
+    "self_refine": {},
+    "tree_search": {}
+  }
+}
+```
+
+Populate each empty object with all eight tasks and their native fields before running:
+
+```bash
+python scripts/analyze_paper.py composites --input budget_aggregates.json --output outputs/budget_scores.json
+```
+
+Output `methods` contains dimension and task scores; `score_summary` gives the task-equal Overall. `normalization` records the profile, all divisors, task count, and task weight. The different AUT round definitions and evaluation cohorts make Overall a within-table comparison.
 
 ## Method input from EvalScope reviews
 
@@ -66,9 +103,10 @@ Again, all task/method records are required. Canonical inputs must preserve the 
 
 ## Statistics
 
-- Each native task–metric item is ranked separately, higher scores first, with average ranks for ties. The overall summary averages 21 ranks, not task composites.
+- The main `score_summary` reports normalized task scores and task-equal Overall using the `methods` references. `normalized_scores` additionally exposes the dimension scores. Aggregation is fields within dimensions, dimensions within tasks, and tasks within Overall.
+- Supplementary `rank_summary` ranks each of the 21 native task–metric fields separately, with average ranks for ties, then averages these ranks. This is the appendix rank analysis, separate from the main tables' Overall.
 - AUT originality averages the largest `ceil(0.1*n)` item scores and recomputes this selection in each resample. CS4 averages within each story, then across stories. Other point estimates are item-weighted.
 - Resampling preserves paired source clusters. Defaults are 10,000 replicates and seed 20260916. TCE-minus-Direct effects use percentile bootstrap intervals and two-sided within-cluster method-label permutation tests, with a +1 Monte Carlo correction. Benjamini–Hochberg adjustment covers all 21 endpoints jointly.
-- Outputs include rank intervals, bootstrap lowest-rank frequencies (with and without ties), equal-task/equal-category summaries, leave-one-task-out summaries, and coverage counts. Bootstrap frequencies are resampling summaries, not posterior probabilities.
+- Supplementary outputs include rank intervals, bootstrap lowest-rank frequencies (with and without ties), rank-weighting sensitivity summaries, and coverage counts. Bootstrap rank summaries are distinct from uncertainty estimates for the normalized Overall.
 
 `--replicates` and `--seed` permit explicit sensitivity/debug runs and are recorded in the output. The equations and statistical routines follow the paper analysis; the release contains no historical per-item scores, undocumented item-specific corrections, or replacements for missing judgments. Reconstructing published numerical tables requires the finalized experiment records.

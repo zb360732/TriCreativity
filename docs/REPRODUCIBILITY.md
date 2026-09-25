@@ -53,7 +53,7 @@ python enhance/triskill_cli.py --task transformation --input /path/to/artifacts.
 python enhance/triskill_cli.py --task transformation --input outputs/scored.jsonl --output outputs/scored_summary.json --scored-summary --primary-score score
 ```
 
-For the manuscript's fixed-reference normalized task composites and 21-endpoint method analysis, use `scripts/analyze_paper.py` as described in [analysis schemas and commands](ANALYSIS.md). It requires explicit complete scored inputs, keeps the paper's AUT/CS4 aggregation rules, and records input/configuration hashes. The helpers do not supply missing historical judgments or original model outputs.
+For normalized task scores and the task-equal Overall in the main tables, use `scripts/analyze_paper.py` as described in [analysis schemas and commands](ANALYSIS.md). The `models`, `methods`, and `budget_controls` profiles fix the relevant AUT round definitions and reference divisors. The method analysis also provides supplementary 21-field ranks and paired statistics. Inputs contain complete scored records or native aggregates; outputs preserve AUT/CS4 aggregation rules and record input/configuration hashes.
 
 ## Runtime and safety
 

@@ -1,5 +1,13 @@
 # Release validation record
 
+## 2026-09-25 task-equal Overall update
+
+The analysis regression suite passes **18/18 tests** with NumPy. Added checks cover equal task weights despite different metric counts, unrounded Overall, exact-tie ranks, comparison-specific AUT references, incomplete-input rejection, and agreement between record-based method summaries and aggregate-based composites. The full release regression suite passes **42/42 tests**, the original TCE suite passes **60/60**, and all 56 task/method launcher combinations pass parser checks.
+
+Using the existing native aggregate records, the updated scorer reproduces all eight task composites and Overall for the 11 models, seven elicitation methods, and four call-budget controls, within numerical tolerance of `1e-12`. This checks the aggregation implementation, not a rerun of generation or judging. This update makes no model calls or changes to benchmark scores.
+
+## Original release validation
+
 The 2026-09-19 release was checked offline on Windows with Python 3.12 and NumPy 2.3.5 for statistical tests. No model API call, external dataset download, or experimental rerun was performed. The prior release remains separate.
 
 | Check | Result |
