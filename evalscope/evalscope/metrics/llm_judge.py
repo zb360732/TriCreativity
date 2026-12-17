@@ -82,7 +82,7 @@ class LLMJudge:
         self.api_url = api_url or os.environ.get('MODELSCOPE_API_BASE', DEFAULT_API_URL)
         self.model_id = model_id or os.environ.get('MODELSCOPE_JUDGE_LLM', DEFAULT_JUDGE_MODEL)
         self.system_prompt = system_prompt or os.environ.get('JUDGE_SYSTEM_PROMPT', None)
-        self.generation_config = generation_config or {'temperature': 0.0, 'max_tokens': 1024}
+        self.generation_config = generation_config or {'temperature': 0.0, 'max_tokens': 4096}
         self._ensure_no_proxy_for_api_host()
 
         # Default score mapping for A/B pattern

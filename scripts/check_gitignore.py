@@ -6,7 +6,17 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 if __name__ == "__main__":
-    files = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file() and "__pycache__" not in p.parts and not p.name.endswith(".local.json") and p.name != ".env" and "outputs" not in p.relative_to(ROOT).parts]
+    files = [
+        p.relative_to(ROOT).as_posix()
+        for p in ROOT.rglob("*")
+        if p.is_file()
+        and ".git" not in p.relative_to(ROOT).parts
+        and "__pycache__" not in p.parts
+        and p.name != ".DS_Store"
+        and not p.name.endswith(".local.json")
+        and p.name != ".env"
+        and "outputs" not in p.relative_to(ROOT).parts
+    ]
     with tempfile.TemporaryDirectory(prefix="tricreativity-gitignore-") as tmp:
         subprocess.run(["git", "-C", tmp, "init", "--quiet"], check=True)
         command = ["git", f"--git-dir={Path(tmp) / '.git'}", f"--work-tree={ROOT}", "check-ignore", "--no-index", "-z", "--stdin"]

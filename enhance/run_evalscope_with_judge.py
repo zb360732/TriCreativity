@@ -84,7 +84,7 @@ def _patch_judge_timeout(default_timeout: float = 600.0) -> None:
                 gc["timeout"] = to
                 kwargs["generation_config"] = gc
         elif gc is None:
-            kwargs["generation_config"] = {"temperature": 0.0, "max_tokens": 1024, "timeout": to}
+            kwargs["generation_config"] = {"temperature": 0.0, "max_tokens": 4096, "timeout": to}
         return _orig_init(self, *args, **kwargs)
 
     Judge.__init__ = _init

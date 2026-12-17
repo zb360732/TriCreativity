@@ -32,6 +32,7 @@ from evalscope.constants import Tags
 from evalscope.metrics.llm_judge import LLMJudge
 from evalscope.benchmarks.judge_cache import BenchmarkJudgeCache, prompt_cache_key
 from evalscope.utils.logger import get_logger
+from evalscope.utils.subset_sampling import select_random_subset
 
 logger = get_logger()
 
@@ -788,11 +789,12 @@ class CS4Adapter(DefaultDataAdapter):
             )
             samples.append(sample)
 
-        # Apply limit
+        # Apply random subset sampling if limit is specified
         if hasattr(self, 'limit') and self.limit and self.limit > 0:
             original_len = len(samples)
-            samples = samples[:self.limit]
-            logger.info(f"Limited samples from {original_len} to {len(samples)}")
+            seed = getattr(self, 'seed', 42)
+            samples = select_random_subset(samples, self.limit, seed=seed)
+            logger.info(f"Randomly sampled {len(samples)} of {original_len} samples (limit={self.limit}, seed={seed})")
 
         logger.info(f"CS4 {subset_name}: {len(samples)} samples ready")
         return samples

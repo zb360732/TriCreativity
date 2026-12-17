@@ -1,10 +1,10 @@
-# TriCreativity — anonymous review code release
+# TriCreativity
 
-Anonymous review access: [Browse the code and data](https://anonymous.4open.science/r/TriCreativity-5635/README.md).
+Official code and data release for **TriCreativity: Benchmarking Combinational, Exploratory, and Transformational Creativity in Large Language Models**.
 
-TriCreativity evaluates combinational, exploratory, and transformational creativity through task-specific metrics. This repository contains the custom benchmark adapters, scoring prompts, the Counterfactual Transformation (CFT) dataset, and the Taxonomy-Guided Creativity Elicitation (TCE) method with generic reasoning baselines. The task ID `transformation` is retained in the code.
+TriCreativity evaluates combinational, exploratory, and transformational creativity through task-specific metrics. This repository contains the custom benchmark adapters, scoring prompts, the 1,308-item Counterfactual Transformation (CFT) dataset, and the Taxonomy-Guided Creativity Elicitation (TCE) workflow alongside generic reasoning baselines. The task ID `transformation` is retained in the code.
 
-This is a **curated research snapshot for anonymous review**, not the complete upstream EvalScope distribution. Historical implementation names such as `triskill` and `triskill_full` are retained for compatibility; they refer to the TCE implementation, not a separate paper contribution.
+This is a **curated research snapshot**, not the complete upstream EvalScope distribution. Historical implementation names such as `triskill` and `triskill_full` are retained for compatibility; they refer to the TCE implementation, not a separate paper contribution.
 
 ## Included and excluded
 
@@ -73,7 +73,7 @@ python scripts/run_benchmark.py --task transformation --method tce --limit 2 --e
 python scripts/run_benchmark.py --task transformation --method self_refine --limit 2 --execute
 ```
 
-Live generation and three-judge evaluation can incur substantial charges. Start with a small limit. `--limit none` runs a full task. The wrapper passes generation temperature 0.7 and maximum 2,048 output tokens explicitly; the Transformation/CreativeMath/CS4 judge temperature is set to 0.2. These are configured protocol parameters, not proof of an exact rerun of a historical experiment.
+Live generation and three-judge evaluation can incur substantial charges. Start with a small limit (`--limit` draws a reproducible seeded random subset controlled by `--seed`, default `42`). `--limit none` runs a full task. The wrapper passes generation temperature 0.7 and maximum 4,096 output tokens explicitly; the Transformation/CreativeMath/CS4 judge temperature is set to 0.2. These are configured protocol parameters, not proof of an exact rerun of a historical experiment.
 
 For other tasks, prepare their external assets before running the same wrapper. See [data preparation](docs/DATA.md), [execution and analysis](docs/REPRODUCIBILITY.md), and [security considerations](SECURITY.md).
 
@@ -81,7 +81,7 @@ For other tasks, prepare their external assets before running the same wrapper. 
 
 The offline [analysis entry point](docs/ANALYSIS.md) computes normalized dimension and task scores and **Overall: the equal-weight mean of eight unrounded task composites**. Separate profiles cover the 11-model table, the elicitation-method table, and the call-budget controls, including their AUT references. Supplementary outputs include 21-field mean ranks, paired source-cluster intervals, permutation tests, and joint Benjamini–Hochberg adjustment. Statistical analysis uses a NumPy-only dependency file; original scored records are supplied as inputs.
 
-The [anonymous-release checklist](docs/ANONYMOUS_RELEASE.md) covers publishing and includes a checked ZIP builder. Local parsing and call-accounting fixes apply to new runs; they do not rewrite historical results.
+The [release checklist](docs/RELEASE_CHECKLIST.md) covers repository verification and includes a checked ZIP builder. Local parsing and call-accounting fixes apply to new runs; they do not rewrite historical results.
 
 ## Repository layout
 
@@ -100,8 +100,6 @@ evalscope/run/transformation_judge_prompt_experiments/
 
 The paper task set is RAT, BATS, Metaphor, AUT, CreativeMath, CS4, NeoCoder, and Transformation. DAT is retained as a historical auxiliary adapter and is not silently added to the paper task set.
 
-## Licensing and anonymity
+## Licensing
 
-The vendored EvalScope code retains its upstream Apache-2.0 license and copyright notices; see [third-party notices](THIRD_PARTY_NOTICES.md). A blanket license for separately authored TCE code, dataset assets, and release helpers has **not** been selected on the authors' behalf; see [license status](LICENSE_STATUS.md). No additional permission is implied for externally acquired datasets.
-
-This tree contains no author list or identifying source-repository URL. Anonymous hosting, commit identity, repository history, and future release assets must also be checked by the submitting authors. Official review guidance: [ICLR 2027 Author Guide](https://iclr.cc/Conferences/2027/AuthorGuidelines).
+The vendored EvalScope code retains its upstream Apache-2.0 license and copyright notices; see [third-party notices](THIRD_PARTY_NOTICES.md). License status for separately authored TCE code, CFT dataset assets, and release helpers is documented in [license status](LICENSE_STATUS.md). No additional permission is implied for externally acquired datasets.

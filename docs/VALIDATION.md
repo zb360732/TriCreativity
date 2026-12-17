@@ -49,4 +49,4 @@ python scripts/check_gitignore.py
 python scripts/run_offline_tests.py
 ```
 
-Install `requirements-analysis.txt` to run all statistical tests. `check_gitignore.py` requires Git and uses disposable metadata; it does not initialize repository history. Before public hosting, follow [the anonymous-release checklist](ANONYMOUS_RELEASE.md), including commit identity and signed-out access checks.
+Install `requirements-analysis.txt` to run all statistical tests. `check_gitignore.py` requires Git and uses disposable metadata; it does not modify repository history. Before publishing updates, follow [the release checklist](RELEASE_CHECKLIST.md).

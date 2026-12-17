@@ -44,7 +44,7 @@ The checker compares actual source-level prompt builders and rubric constants wi
 Authors can compare against manuscript sources directly:
 
 ```bash
-python scripts/check_judge_prompt_alignment.py --paper /path/to/main_v7_pending_review.tex --paper-zh /path/to/main_v7_zh_pending_review.tex
+python scripts/check_judge_prompt_alignment.py --paper /path/to/acl_main.tex
 ```
 
 For a later paper revision, update the templates, rubrics, protocol ID, and snapshot together, then rerun these checks. Use a fresh output directory when re-evaluating saved model answers: prompt-aware judge caching handles individual judgments, while higher-level saved reports also need regeneration. This update was verified offline; new empirical scores require a live judge run.

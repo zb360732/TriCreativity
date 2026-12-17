@@ -14,7 +14,7 @@ from typing import Any, Protocol
 
 
 class LLM(Protocol):
-    def generate(self, prompt: str, temperature: float = 0.0, max_tokens: int = 1024) -> str:
+    def generate(self, prompt: str, temperature: float = 0.0, max_tokens: int = 4096) -> str:
         ...
 
 
@@ -30,7 +30,7 @@ class TrackedLLM:
         self.records: list[dict[str, Any]] = []
         self.phase = "execution"
 
-    def generate(self, prompt: str, temperature: float = 0.0, max_tokens: int = 1024) -> str:
+    def generate(self, prompt: str, temperature: float = 0.0, max_tokens: int = 4096) -> str:
         before = getattr(self.backend, "api_attempt_count", None)
         record: dict[str, Any] = {
             "phase": self.phase, "temperature": temperature, "max_tokens": max_tokens,
@@ -125,7 +125,7 @@ class OpenAICompatibleLLM:
             raise ValueError("Set TRISKILL_API_URL and TRISKILL_MODEL to use OpenAI-compatible generation")
         return cls(api_url=api_url, model=model, api_key=api_key)
 
-    def generate(self, prompt: str, temperature: float = 0.0, max_tokens: int = 1024) -> str:
+    def generate(self, prompt: str, temperature: float = 0.0, max_tokens: int = 4096) -> str:
         self.last_usage = None
         prompt = _clamp_prompt(prompt, max_tokens, self.context_tokens)
         payload = {
@@ -292,6 +292,6 @@ def parse_json_lenient(text: str) -> Any | None:
     return None
 
 
-def call_llm_json(llm: LLM, prompt: str, temperature: float = 0.0, max_tokens: int = 1024) -> tuple[Any | None, str]:
+def call_llm_json(llm: LLM, prompt: str, temperature: float = 0.0, max_tokens: int = 4096) -> tuple[Any | None, str]:
     raw = llm.generate(prompt=prompt, temperature=temperature, max_tokens=max_tokens)
     return parse_json_lenient(raw), raw

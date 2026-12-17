@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     )
     from .logger import configure_logging, get_logger
     from .model_utils import EvalBackend, dict_torch_dtype_to_str, fix_do_sample_warning, get_device, seed_everything
+    from .subset_sampling import resolve_limit_count, sample_subset_indices, select_random_subset
 
 else:
     _import_structure = {
@@ -70,6 +71,11 @@ else:
         'logger': [
             'get_logger',
             'configure_logging',
+        ],
+        'subset_sampling': [
+            'resolve_limit_count',
+            'sample_subset_indices',
+            'select_random_subset',
         ],
     }
 

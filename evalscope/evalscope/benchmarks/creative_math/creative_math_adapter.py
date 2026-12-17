@@ -16,6 +16,7 @@ from evalscope.constants import Tags
 from evalscope.metrics.llm_judge import LLMJudge
 from evalscope.benchmarks.judge_cache import BenchmarkJudgeCache, prompt_cache_key
 from evalscope.utils.logger import get_logger
+from evalscope.utils.subset_sampling import select_random_subset
 
 logger = get_logger()
 
@@ -696,11 +697,12 @@ class CreativeMathAdapter(DefaultDataAdapter):
 
         logger.info(f"Expanded {len(data)} problems into {len(samples)} samples")
 
-        # Apply limit if specified (from task config)
+        # Apply random subset sampling if limit is specified (from task config)
         if hasattr(self, 'limit') and self.limit is not None and self.limit > 0:
             original_count = len(samples)
-            samples = samples[:self.limit]
-            logger.info(f"Limited samples from {original_count} to {len(samples)}")
+            seed = getattr(self, 'seed', 42)
+            samples = select_random_subset(samples, self.limit, seed=seed)
+            logger.info(f"Randomly sampled {len(samples)} of {original_count} samples (limit={self.limit}, seed={seed})")
 
         return samples
 

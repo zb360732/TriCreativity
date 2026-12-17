@@ -141,28 +141,28 @@ TASK_PROFILE_CONFIGS: dict[str, dict[str, Any]] = {
         "canonical_metric_weights": {"fluency": "medium", "novelty": "high", "flexibility": "high", "appropriateness": "high", "correctness": "high", "format_validity": "high"},
         "output_schema_spec": {"type": "solution_text"},
         "skills": ["constraint_space_mapping", "exploration_axis_expansion", "candidate_generation", "execution_verification", "novelty_transformation", "portfolio_selection", "output_normalization"],
-        "budgets": {"strategy_count": 5, "candidates_per_strategy": 1, "generation_temperature": 0.8, "verification_temperature": 0.0, "direct_seed_max_tokens": 2048, "max_final_tokens": 2048, "default_max_json_tokens": 1536},
+        "budgets": {"strategy_count": 5, "candidates_per_strategy": 1, "generation_temperature": 0.8, "verification_temperature": 0.0, "direct_seed_max_tokens": 4096, "max_final_tokens": 4096, "default_max_json_tokens": 4096},
     },
     "cs4": {
         "raw_metrics": ["fluency", "grammar", "coherence", "likability", "flexibility", "appropriateness", "novelty", "QUC", "RCS"],
         "canonical_metric_weights": {"novelty": "high", "appropriateness": "high", "coherence": "high", "constraint_satisfaction": "high", "story_quality": "high", "format_validity": "high"},
         "output_schema_spec": {"type": "story_text"},
         "skills": ["constraint_space_mapping", "exploration_axis_expansion", "candidate_generation", "novelty_transformation", "coherence_check", "feasibility_evaluation", "portfolio_selection", "output_normalization"],
-        "budgets": {"plot_variants": 4, "generation_temperature": 0.9, "verification_temperature": 0.0, "direct_seed_max_tokens": 2048, "max_final_tokens": 2048, "default_max_json_tokens": 1536, "direct_seed_samples": 3, "direct_seed_temperature_spread": [0.7, 0.9, 1.0]},
+        "budgets": {"plot_variants": 4, "generation_temperature": 0.9, "verification_temperature": 0.0, "direct_seed_max_tokens": 4096, "max_final_tokens": 4096, "default_max_json_tokens": 4096, "direct_seed_samples": 3, "direct_seed_temperature_spread": [0.7, 0.9, 1.0]},
     },
     "neocoder": {
         "raw_metrics": ["execution", "test_pass", "novelty", "flexibility", "appropriateness"],
         "canonical_metric_weights": {"execution_validity": "high", "correctness": "high", "appropriateness": "high", "novelty": "medium", "flexibility": "medium", "format_validity": "high"},
         "output_schema_spec": {"type": "code"},
         "skills": ["constraint_space_mapping", "exploration_axis_expansion", "candidate_generation", "execution_verification", "portfolio_selection", "output_normalization"],
-        "budgets": {"strategy_count": 4, "candidates_per_strategy": 1, "generation_temperature": 0.7, "verification_temperature": 0.0, "direct_seed_max_tokens": 4096, "direct_seed_samples": 3, "direct_seed_temperature_spread": [0.0, 0.2, 0.4], "max_final_tokens": 4096, "default_max_json_tokens": 2048},
+        "budgets": {"strategy_count": 4, "candidates_per_strategy": 1, "generation_temperature": 0.7, "verification_temperature": 0.0, "direct_seed_max_tokens": 4096, "direct_seed_samples": 3, "direct_seed_temperature_spread": [0.0, 0.2, 0.4], "max_final_tokens": 4096, "default_max_json_tokens": 4096},
     },
     "transformation": {
         "raw_metrics": ["judge_score", "rebuild_core_mechanism", "restore_key_performance", "establish_new_norm"],
         "canonical_metric_weights": {"rule_utilization": "high", "system_reconstruction": "high", "performance_restoration": "high", "norm_establishment": "high", "old_assumption_removal": "high", "interface_coordination": "high", "cognitive_execution": "high", "goal_coverage": "high", "format_validity": "high"},
         "output_schema_spec": {"type": "reconstruction_text", "sections": ["Rebuilt Core Mechanism", "Restoring Key Performance", "New Norms, Interfaces, and Verification", "Old-Assumption Safeguards"]},
         "skills": ["rule_change_extraction", "legacy_assumption_mapping", "breakage_propagation", "primitive_induction", "system_reconstruction", "performance_reanchoring", "norm_interface_establishment", "residue_audit", "goal_coverage_verification", "reconstruction_generation", "output_normalization"],
-        "budgets": {"generation_temperature": 0.7, "verification_temperature": 0.0, "direct_seed_max_tokens": 2048, "max_final_tokens": 2048, "default_max_json_tokens": 1536},
+        "budgets": {"generation_temperature": 0.7, "verification_temperature": 0.0, "direct_seed_max_tokens": 4096, "max_final_tokens": 4096, "default_max_json_tokens": 4096},
     },
 }
 
@@ -171,7 +171,7 @@ TASK_PROFILE_CONFIGS: dict[str, dict[str, Any]] = {
 # call ample output space so verbose operators (analysis/reconstruction/story plans) never
 # truncate mid-JSON — truncation was the dominant cause of parse failures. Applied uniformly
 # to all task profiles. The input side is protected from context overflow by llm._clamp_prompt.
-_MAX_OUTPUT_TOKENS = 2048  # user directive 2026-06-22: cap all max_tokens at 2048 to stop baseline repetition-collapse from saturating endpoint KV cache (truncation accepted)
+_MAX_OUTPUT_TOKENS = 4096
 for _cfg in TASK_PROFILE_CONFIGS.values():
     _b = _cfg.setdefault("budgets", {})
     _b["default_max_json_tokens"] = _MAX_OUTPUT_TOKENS

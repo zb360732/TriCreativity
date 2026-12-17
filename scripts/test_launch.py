@@ -53,7 +53,8 @@ class LaunchTest(unittest.TestCase):
                         else:
                             self.assertEqual(args.baseline_method, method)
                     self.assertEqual(args.temperature, 0.7)
-                    self.assertEqual(args.max_tokens, 2048)
+                    self.assertEqual(args.max_tokens, 4096)
+                    self.assertEqual(args.seed, 42)
 
 
 if __name__ == "__main__":

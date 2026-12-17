@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ast
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -33,7 +34,7 @@ def verify_python_code(code: str, stdin: str | None = None, expected_stdout: str
         program.write_text(code, encoding="utf-8")
         try:
             result = subprocess.run(
-                ["python", str(program)],
+                [sys.executable, str(program)],
                 input=stdin or "",
                 text=True,
                 capture_output=True,

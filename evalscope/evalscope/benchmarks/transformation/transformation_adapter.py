@@ -19,6 +19,7 @@ from evalscope.constants import Tags
 from evalscope.metrics.llm_judge import LLMJudge
 from evalscope.benchmarks.judge_cache import BenchmarkJudgeCache, prompt_cache_key
 from evalscope.utils.logger import get_logger
+from evalscope.utils.subset_sampling import select_random_subset
 
 logger = get_logger()
 
@@ -903,11 +904,16 @@ class TransformationAdapter(DefaultDataAdapter):
             )
 
         if self.limit is not None:
-            if isinstance(self.limit, float) and 0 < self.limit < 1:
-                limit_num = int(len(samples) * self.limit)
-            else:
-                limit_num = int(self.limit)
-            samples = samples[:limit_num]
+            seed = getattr(self, 'seed', 42)
+            total_count = len(samples)
+            samples = select_random_subset(samples, self.limit, seed=seed)
+            logger.info(
+                'Randomly sampled %d of %d transformation samples (limit=%s, seed=%s)',
+                len(samples),
+                total_count,
+                self.limit,
+                seed,
+            )
 
         logger.info('Loaded %d transformation samples from %s', len(samples), data_path)
         return {'default': samples}, None

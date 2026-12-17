@@ -32,3 +32,4 @@ evalscope/dataprocess/transformation/generated/*
 !evalscope/dataprocess/transformation/generated/final_runs/
 evalscope/dataprocess/transformation/generated/final_runs/*
 !evalscope/dataprocess/transformation/generated/final_runs/transformation_eval_1235_all.json
+.DS_Store

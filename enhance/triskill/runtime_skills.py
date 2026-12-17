@@ -84,7 +84,7 @@ CRITICAL OUTPUT RULES: (1) Emit ONE complete, valid JSON object and nothing else
 
     def run(self, state: ElicitationState, llm: LLM, config: dict[str, Any]) -> ElicitationState:
         temp = float(config.get("verification_temperature", 0.0) if _is_verifier(self.name) else config.get("generation_temperature", 0.7))
-        max_tokens = int(config.get("default_max_json_tokens", 9192))
+        max_tokens = int(config.get("default_max_json_tokens", 4096))
         parsed, raw = call_llm_json(llm, self.prompt(state), temperature=temp, max_tokens=max_tokens)
         if parsed is None:
             state.warnings.append(f"{self.name} failed JSON parse")
@@ -403,7 +403,7 @@ Write ONLY the final benchmark answer:
 - Then cover the required sections concretely and operationally: {sec_line}.
 - Novelty must live in the mechanism, not the wording. No JSON, no dict, no meta fields (no 'skill'/'status'), no hidden reasoning, no mention of workflow/artifacts/TriSkill.
 """
-    raw = llm.generate(prompt=prompt, temperature=0.0, max_tokens=int(config.get("max_final_tokens", 2048)))
+    raw = llm.generate(prompt=prompt, temperature=0.0, max_tokens=int(config.get("max_final_tokens", 4096)))
     text = _clean_openended_text(raw)
     looks_envelope = '"selected_output"' in text or text.lstrip().startswith(("{", "["))
     if not text or _looks_degenerate_openended(text) or looks_envelope or len(text.split()) < 80:
@@ -439,7 +439,7 @@ Workflow artifacts:
 
 Return only the final benchmark answer. Do not mention this rendering step.
 """
-    raw = llm.generate(prompt=prompt, temperature=0.0, max_tokens=int(config.get("max_final_tokens", 2048)))
+    raw = llm.generate(prompt=prompt, temperature=0.0, max_tokens=int(config.get("max_final_tokens", 4096)))
     text = _clean_openended_text(raw)
     if modality == "code":
         extracted = _extract_json_object_with_key(text, "solve_lines")
@@ -566,7 +566,7 @@ Rewritten story (constraints preserved verbatim, less stereotypical setting/voic
         raw = llm.generate(
             prompt=prompt,
             temperature=float(config.get("generation_temperature", 0.9)),
-            max_tokens=int(config.get("max_final_tokens", 2048)),
+            max_tokens=int(config.get("max_final_tokens", 4096)),
         )
     except Exception:
         return ""
@@ -618,7 +618,7 @@ B_clarity: <integer 1-5 rating of B's character/emotion clarity and prose readab
         raw = llm.generate(
             prompt=prompt,
             temperature=float(config.get("verification_temperature", 0.0)),
-            max_tokens=int(config.get("default_max_json_tokens", 2048)),
+            max_tokens=int(config.get("default_max_json_tokens", 4096)),
         )
     except Exception as exc:
         return {"a_total": None, "b_total": None, "a_coh": None, "b_coh": None,
@@ -1419,7 +1419,7 @@ Current candidate that failed visible sample validation:
 
 Return the repaired final answer only.
 """
-    raw = llm.generate(prompt=prompt, temperature=0.0, max_tokens=int(config.get("max_final_tokens", 2048)))
+    raw = llm.generate(prompt=prompt, temperature=0.0, max_tokens=int(config.get("max_final_tokens", 4096)))
     return _normalize_code_candidate_text(state, raw)
 
 
@@ -1454,7 +1454,7 @@ Current constraint-violating candidate:
 
 Return only the rewritten final answer.
 """
-    raw = llm.generate(prompt=prompt, temperature=0.0, max_tokens=int(config.get("max_final_tokens", 2048)))
+    raw = llm.generate(prompt=prompt, temperature=0.0, max_tokens=int(config.get("max_final_tokens", 4096)))
     return _normalize_code_candidate_text(state, raw)
 
 
@@ -2923,7 +2923,7 @@ Return JSON only."""
     raw = llm.generate(
         prompt=prompt,
         temperature=float(config.get("generation_temperature", 0.7)),
-        max_tokens=int(config.get("max_final_tokens", config.get("direct_seed_max_tokens", 2048))),
+        max_tokens=int(config.get("max_final_tokens", config.get("direct_seed_max_tokens", 4096))),
     )
     return _extract_aut_uses_from_text(raw)
 
@@ -2952,7 +2952,7 @@ Return JSON only."""
     raw = llm.generate(
         prompt=prompt,
         temperature=0.0,
-        max_tokens=int(config.get("max_final_tokens", config.get("direct_seed_max_tokens", 2048))),
+        max_tokens=int(config.get("max_final_tokens", config.get("direct_seed_max_tokens", 4096))),
     )
     return _extract_aut_uses_from_text(raw)
 

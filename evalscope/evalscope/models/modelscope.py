@@ -236,8 +236,8 @@ class ModelScopeAPI(ModelAPI):
 
     @override
     def max_tokens(self) -> Optional[int]:
-        """Default is 2048, bump it up to a value suitable for evals."""
-        return 2048
+        """Default max_tokens suitable for evals."""
+        return 4096
 
     @override
     def max_connections(self) -> int:

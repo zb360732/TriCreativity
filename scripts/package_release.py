@@ -42,11 +42,12 @@ def main():
         subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / script)], cwd=ROOT, check=True)
     files = [p for p in paths if p.name != "SHA256SUMS"]
     lines = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(ROOT).as_posix()}\n" for path in files]
-    (ROOT / "SHA256SUMS").write_text("".join(lines), encoding="utf-8", newline="\n")
+    with (ROOT / "SHA256SUMS").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("".join(lines))
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
         for path in sorted([*files, ROOT / "SHA256SUMS"]):
-            entry = ZipInfo(path.relative_to(ROOT).as_posix(), date_time=(2026, 9, 19, 0, 0, 0))
+            entry = ZipInfo(path.relative_to(ROOT).as_posix(), date_time=(2026, 12, 18, 0, 0, 0))
             entry.compress_type = ZIP_DEFLATED
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16

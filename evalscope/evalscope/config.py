@@ -208,7 +208,7 @@ class TaskConfig(BaseArgument):
             elif self.model_task == ModelTask.TEXT_GENERATION:
                 if self.eval_type == EvalType.CHECKPOINT:
                     self.generation_config = {
-                        'max_tokens': 2048,
+                        'max_tokens': 4096,
                         'do_sample': False,
                         'top_k': 50,
                         'top_p': 1.0,

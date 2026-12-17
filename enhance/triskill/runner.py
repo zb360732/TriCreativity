@@ -6,7 +6,7 @@ from typing import Any
 
 from .ablations import apply_ablation_to_skill_names
 from .core import TriSkillEnhancer
-from .dataset import load_records, write_jsonl
+from .dataset import load_records, select_random_subset, write_jsonl
 from .diagnostics import diagnose_artifact
 from .executor import WorkflowExecutor
 from .llm import LLM
@@ -14,9 +14,9 @@ from .profiles import TaskProfile, profile_task
 from .state import detect_leakage_fields, prompt_from_item, safe_item_view
 
 
-def run_direct(task_name: str, item: dict[str, Any], llm: LLM, method: str = "direct") -> dict[str, Any]:
+def run_direct(task_name: str, item: dict[str, Any], llm: LLM, method: str = "direct", max_tokens: int = 4096) -> dict[str, Any]:
     prompt = prompt_from_item(item)
-    final = llm.generate(prompt=prompt, temperature=0.7, max_tokens=1200).strip()
+    final = llm.generate(prompt=prompt, temperature=0.7, max_tokens=max_tokens).strip()
     leakage = detect_leakage_fields(item)
     return {
         "task_name": task_name,
@@ -33,17 +33,17 @@ def run_direct(task_name: str, item: dict[str, Any], llm: LLM, method: str = "di
     }
 
 
-def run_generic_creativity(task_name: str, item: dict[str, Any], llm: LLM) -> dict[str, Any]:
+def run_generic_creativity(task_name: str, item: dict[str, Any], llm: LLM, max_tokens: int = 4096) -> dict[str, Any]:
     prompt = prompt_from_item(item) + "\n\nBe creative and think outside the box, while still following the required answer format."
-    final = llm.generate(prompt=prompt, temperature=0.9, max_tokens=1200).strip()
+    final = llm.generate(prompt=prompt, temperature=0.9, max_tokens=max_tokens).strip()
     artifact = run_direct(task_name, item, llm=_StaticLLM(final), method="generic_creativity_prompt")
     artifact["enhanced_prompt"] = prompt
     return artifact
 
 
-def run_cot_structured(task_name: str, item: dict[str, Any], llm: LLM) -> dict[str, Any]:
+def run_cot_structured(task_name: str, item: dict[str, Any], llm: LLM, max_tokens: int = 4096) -> dict[str, Any]:
     prompt = prompt_from_item(item) + "\n\nThink through the constraints privately, then output only the final answer in the required format."
-    final = llm.generate(prompt=prompt, temperature=0.7, max_tokens=1200).strip()
+    final = llm.generate(prompt=prompt, temperature=0.7, max_tokens=max_tokens).strip()
     artifact = run_direct(task_name, item, llm=_StaticLLM(final), method="cot_structured")
     artifact["enhanced_prompt"] = prompt
     return artifact
@@ -68,11 +68,10 @@ def run_dataset(
     output_path: str,
     method: str = "triskill_prompt_only",
     llm: LLM | None = None,
-    limit: int | None = None,
+    limit: int | float | None = None,
+    seed: int | None = 42,
 ) -> list[dict[str, Any]]:
-    records = load_records(input_path)
-    if limit is not None:
-        records = records[:limit]
+    records = select_random_subset(load_records(input_path), limit=limit, seed=seed)
     rows: list[dict[str, Any]] = []
     for item in records:
         if method == "direct":

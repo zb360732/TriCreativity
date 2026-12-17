@@ -7,6 +7,7 @@ from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Unio
 
 from evalscope.api.messages import ChatMessage, messages_to_markdown
 from evalscope.api.tool import ToolInfo
+from evalscope.utils.subset_sampling import resolve_limit_count, sample_subset_indices
 
 
 class Sample(BaseModel):
@@ -307,7 +308,8 @@ class DatasetDict:
         dataset: Dataset,
         subset_list: List[str],
         limit: Optional[Union[int, float]] = None,
-        repeats: int = 1
+        repeats: int = 1,
+        seed: Optional[int] = 42,
     ) -> 'DatasetDict':
         """
         Create a DatasetDict from a single Dataset using subset key in the sample.
@@ -336,12 +338,22 @@ class DatasetDict:
         for key, samples in data_dict.items():
             if key not in subset_list:
                 continue
-            # Apply limit if specified
+            # Apply limit via seeded random subset sampling if specified
             if limit is not None:
-                if isinstance(limit, float):
-                    limit = int(len(samples) * limit)
-                total_limit = limit * repeats
-                samples = samples[:total_limit]
+                group_size = max(1, int(repeats))
+                if group_size > 1 and len(samples) % group_size == 0:
+                    group_count = len(samples) // group_size
+                    chosen_groups = sample_subset_indices(group_count, limit, seed=seed)
+                    samples = [
+                        samples[g * group_size + offset]
+                        for g in chosen_groups
+                        for offset in range(group_size)
+                    ]
+                else:
+                    subset_limit = resolve_limit_count(len(samples), limit)
+                    total_limit = subset_limit * group_size if subset_limit is not None else None
+                    chosen = sample_subset_indices(len(samples), total_limit, seed=seed)
+                    samples = [samples[i] for i in chosen]
             cur_dataset = MemoryDataset(samples, name=dataset.name)
             # Reindex the dataset to ensure consistent IDs and group IDs
             cur_dataset.reindex(group_size=repeats)

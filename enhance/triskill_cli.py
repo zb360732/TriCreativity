@@ -22,7 +22,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--prompt", default=None, help="Prompt text. If omitted, read from stdin.")
     parser.add_argument("--input", default=None, help="Input JSON/JSONL dataset to enhance.")
     parser.add_argument("--output", default=None, help="Output JSONL artifact path for --input mode.")
-    parser.add_argument("--limit", type=int, default=None, help="Optional max records for --input mode.")
+    parser.add_argument("--limit", type=int, default=None, help="Optional max randomly sampled records for --input mode.")
+    parser.add_argument("--seed", type=int, default=42, help="Random seed used with --limit for --input mode.")
     parser.add_argument("--method", default="triskill_prompt_only", help="direct, generic_creativity_prompt, cot_structured, triskill_prompt_only, triskill_full, triskill_without_verifier, triskill_wrong_skill_assignment.")
     parser.add_argument("--use-env-llm", action="store_true", help="Use OpenAI-compatible env vars TRISKILL_API_URL/TRISKILL_MODEL for methods that call an LLM.")
     parser.add_argument("--schema", default=None, help="Override final answer schema instruction.")
@@ -90,10 +91,10 @@ def main() -> int:
         if not args.output:
             raise SystemExit("--output is required when --input is used")
         if args.method == "triskill_prompt_only" and not args.use_env_llm:
-            rows = enhance_dataset_file(args.task, args.input, args.output, limit=args.limit)
+            rows = enhance_dataset_file(args.task, args.input, args.output, limit=args.limit, seed=args.seed)
         else:
             llm = OpenAICompatibleLLM.from_env() if args.use_env_llm else None
-            rows = run_dataset(args.task, args.input, args.output, method=args.method, llm=llm, limit=args.limit)
+            rows = run_dataset(args.task, args.input, args.output, method=args.method, llm=llm, limit=args.limit, seed=args.seed)
         print(f"wrote {len(rows)} enhanced artifacts to {args.output}")
         return 0
 

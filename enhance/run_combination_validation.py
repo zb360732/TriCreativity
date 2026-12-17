@@ -42,6 +42,7 @@ CS4_SUBSETS = ("constraints_7", "constraints_15", "constraints_23", "constraints
 
 sys.path.insert(0, str(ENHANCE_DIR))
 from triskill.core import enhance_prompt  # noqa: E402
+from triskill.dataset import select_random_subset  # noqa: E402
 from triskill.executor import run_triskill  # noqa: E402
 from triskill.llm import OpenAICompatibleLLM  # noqa: E402
 
@@ -63,11 +64,12 @@ def parse_args() -> argparse.Namespace:
         "--limit",
         type=_parse_limit,
         default=20,
-        help="Max samples per task. Use none/null/full/all for the full dataset.",
+        help="Randomly sampled max items per task (int count or (0, 1) fraction). Use none/null/full/all for the full dataset.",
     )
+    parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducible random subset sampling.")
     parser.add_argument("--work-dir", default=str(ROOT / "outputs/combination_validation"))
     parser.add_argument("--run-name", default="models2_combination_limit20")
-    parser.add_argument("--max-tokens", type=int, default=2048)
+    parser.add_argument("--max-tokens", type=int, default=4096)
     parser.add_argument("--temperature", type=float, default=0.7)
     parser.add_argument("--request-timeout", type=float, default=180)
     parser.add_argument("--max-parallel", type=int, default=2)
@@ -160,6 +162,9 @@ def main() -> int:
     metadata = {
         "tasks": list(tasks),
         "limit": args.limit,
+        "seed": args.seed,
+        "subset_sampling": "random",
+        "max_tokens": args.max_tokens,
         "models_json": str(Path(args.models_json).expanduser().resolve()),
         "judge_config": str(Path(args.judge_config).expanduser().resolve()) if str(args.judge_config).strip() else "",
         "work_root": str(work_root),
@@ -196,6 +201,7 @@ def main() -> int:
             max_parallel=args.max_parallel,
             method=active_method,
             tasks=tasks,
+            seed=args.seed,
         )
 
     if not args.skip_triskill_review:
@@ -221,15 +227,32 @@ def _parse_tasks(value: str) -> tuple[str, ...]:
     return tasks
 
 
-def _parse_limit(value: Any) -> int | None:
+def _parse_limit(value: Any) -> int | float | None:
     if value is None:
         return None
-    if isinstance(value, int):
-        return value
+    if isinstance(value, bool):
+        raise argparse.ArgumentTypeError("--limit must be a positive integer, a float in (0, 1), or 'none'")
+    if isinstance(value, (int, float)):
+        if isinstance(value, float) and 0 < value < 1:
+            return value
+        limit_num = int(value)
+        if limit_num < 0:
+            return None
+        if limit_num == 0:
+            raise argparse.ArgumentTypeError("--limit must be positive, or use 'none' for the full dataset")
+        return limit_num
     text = str(value).strip().lower()
     if text in {"", "none", "null", "full", "all"}:
         return None
-    limit = int(text)
+    if "." in text:
+        limit_float = float(text)
+        if 0 < limit_float < 1:
+            return limit_float
+        if not limit_float.is_integer():
+            raise argparse.ArgumentTypeError("--limit float must be in (0, 1), or specify a positive integer")
+        limit = int(limit_float)
+    else:
+        limit = int(text)
     if limit < 0:
         return None
     if limit == 0:
@@ -237,11 +260,11 @@ def _parse_limit(value: Any) -> int | None:
     return limit
 
 
-def _limit_for_evalscope(limit: int | None) -> str:
+def _limit_for_evalscope(limit: int | float | None) -> str:
     return "none" if limit is None else str(limit)
 
 
-def _run_evalscope(args: argparse.Namespace, run_name: str, datasets: tuple[str, ...], limit: int | None, work_root: Path) -> None:
+def _run_evalscope(args: argparse.Namespace, run_name: str, datasets: tuple[str, ...], limit: int | float | None, work_root: Path) -> None:
     runner = ["run/run_parallel_eval.py"]
     if str(args.judge_config).strip():
         runner = [
@@ -258,6 +281,8 @@ def _run_evalscope(args: argparse.Namespace, run_name: str, datasets: tuple[str,
         ",".join(datasets),
         "--limit",
         _limit_for_evalscope(limit),
+        "--seed",
+        str(getattr(args, "seed", 42)),
         "--max-tokens",
         str(args.max_tokens),
         "--temperature",
@@ -369,13 +394,14 @@ def _is_embedding(entry: dict[str, Any]) -> bool:
 def _generate_triskill_prediction_caches(
     models: list[dict[str, Any]],
     run_dir: Path,
-    limit: int | None,
+    limit: int | float | None,
     temperature: float,
     max_tokens: int,
     request_timeout: float,
     max_parallel: int,
     method: str,
     tasks: tuple[str, ...],
+    seed: int = 42,
 ) -> None:
     states: list[dict[str, Any]] = []
     pending: list[tuple[dict[str, Any], int, dict[str, Any]]] = []
@@ -384,7 +410,7 @@ def _generate_triskill_prediction_caches(
         pred_dir = run_dir / model_id / "predictions" / model_id
         pred_dir.mkdir(parents=True, exist_ok=True)
         for task in tasks:
-            for subset, rows in _load_task_splits(task, limit=limit):
+            for subset, rows in _load_task_splits(task, limit=limit, seed=seed):
                 cache_path = pred_dir / f"{task}_{subset}.jsonl"
                 expected_ids = _expected_row_ids(rows)
                 if _cache_is_complete(cache_path, expected_ids):
@@ -566,26 +592,27 @@ def _build_prediction_cache_row(
     )
 
 
-def _load_task_splits(task: str, limit: int | None) -> list[tuple[str, list[dict[str, Any]]]]:
+def _load_task_splits(task: str, limit: int | float | None, seed: int = 42) -> list[tuple[str, list[dict[str, Any]]]]:
     if task == "creative_math":
-        return [("default", _load_creative_math_records(limit))]
+        return [("default", _load_creative_math_records(limit, seed=seed))]
     if task == "cs4":
-        return [(subset, _limit_records(_load_cs4_records(subset), limit)) for subset in CS4_SUBSETS]
+        return [(subset, _limit_records(_load_cs4_records(subset), limit, seed=seed)) for subset in CS4_SUBSETS]
     if task == "neocoder":
-        return [("default", _load_neocoder_records(limit))]
+        return [("default", _load_neocoder_records(limit, seed=seed))]
     if task == "transformation":
-        return [("default", _limit_records(_load_transformation_records(), limit))]
+        return [("default", _limit_records(_load_transformation_records(), limit, seed=seed))]
     records = json.loads(DEFAULT_DATASETS[task].read_text(encoding="utf-8"))
     if not isinstance(records, list):
         raise ValueError(f"Unsupported dataset format for {task}: {DEFAULT_DATASETS[task]}")
-    return [("sampled" if task == "bats" else "default", _limit_records(records, limit))]
+    indexed_records = [{"_sample_id": idx, **record} for idx, record in enumerate(records)]
+    return [("sampled" if task == "bats" else "default", _limit_records(indexed_records, limit, seed=seed))]
 
 
-def _limit_records(records: list[dict[str, Any]], limit: int | None) -> list[dict[str, Any]]:
-    return records if limit is None else records[:limit]
+def _limit_records(records: list[dict[str, Any]], limit: int | float | None, seed: int = 42) -> list[dict[str, Any]]:
+    return select_random_subset(records, limit=limit, seed=seed)
 
 
-def _load_creative_math_records(limit: int | None) -> list[dict[str, Any]]:
+def _load_creative_math_records(limit: int | float | None, seed: int = 42) -> list[dict[str, Any]]:
     data = json.loads(DEFAULT_DATASETS["creative_math"].read_text(encoding="utf-8"))
     records: list[dict[str, Any]] = []
     sample_id = 0
@@ -613,7 +640,7 @@ def _load_creative_math_records(limit: int | None) -> list[dict[str, Any]]:
                 }
             )
             sample_id += 1
-    return _limit_records(records, limit)
+    return _limit_records(records, limit, seed=seed)
 
 
 def _creative_math_prompt(problem: str, solutions: list[str], k: int) -> str:
@@ -651,9 +678,16 @@ BaseStory:
 
 Task: Now revise the given BaseStory to satisfy the following constraints within 500 words:
 {row.get('SelectedConstraints', '')}"""
+            sample_id = idx
+            raw_orig = row.get("orig_index")
+            if raw_orig not in (None, ""):
+                try:
+                    sample_id = int(float(raw_orig))
+                except Exception:
+                    sample_id = idx
             records.append(
                 {
-                    "_sample_id": idx,
+                    "_sample_id": sample_id,
                     "query": prompt,
                     "instruction": row.get("Instruction", ""),
                     "base_story": row.get("BaseStory", ""),
@@ -666,7 +700,7 @@ Task: Now revise the given BaseStory to satisfy the following constraints within
     return records
 
 
-def _load_neocoder_records(limit: int | None) -> list[dict[str, Any]]:
+def _load_neocoder_records(limit: int | float | None, seed: int = 42) -> list[dict[str, Any]]:
     data = json.loads(DEFAULT_DATASETS["neocoder"].read_text(encoding="utf-8"))
     template = """You are a Python code generator, only return the import and python function. Input will be an very detailed description of task, output will be the code.
 The input will be from command line, and the output will be printed to the console as well. Your result will be solely a function named solve(), and do not call this function in your code.
@@ -716,7 +750,7 @@ Do not wrap the JSON in markdown.
                 }
             )
             sample_id += 1
-    return _limit_records(records, limit)
+    return _limit_records(records, limit, seed=seed)
 
 
 def _load_transformation_records() -> list[dict[str, Any]]:
@@ -994,8 +1028,12 @@ def _run_full_workflow(
     # logged as metadata). verification_temperature stays profile-fixed
     # so verifier steps remain deterministic.
     artifact = run_triskill(
-        task, item, llm=llm, method="triskill_full",
+        task,
+        item,
+        llm=llm,
+        method="triskill_full",
         generation_temperature=temperature,
+        max_tokens=max_tokens,
     )
     elapsed = time.time() - start
     artifact["runtime_config"] = {
@@ -1004,6 +1042,7 @@ def _run_full_workflow(
         "request_timeout": request_timeout,
         "chat_template_kwargs": {"enable_thinking": False},
         "generation_temperature_override": temperature,
+        "max_tokens_override": max_tokens,
     }
     artifact["safe_item"] = dict(artifact.get("safe_item") or {})
     artifact["safe_item"]["query"] = _adapter_prompt(task, record)

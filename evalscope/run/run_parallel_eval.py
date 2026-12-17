@@ -320,7 +320,7 @@ def main(argv: List[str]) -> int:
     parser.add_argument(
         "--limit",
         default="none",
-        help="Max samples per dataset. Use 'none' for full dataset.",
+        help="Randomly sampled max items per dataset (int count or (0, 1) fraction). Use 'none' for full dataset.",
     )
     parser.add_argument(
         "--work-dir",
@@ -338,7 +338,7 @@ def main(argv: List[str]) -> int:
         help="Run folder name under work-dir. Defaults to <datasets>_<limit> (e.g. aut_dat_full).",
     )
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--max-tokens", type=int, default=30000)
+    parser.add_argument("--max-tokens", type=int, default=4096)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument(
         "--request-timeout",

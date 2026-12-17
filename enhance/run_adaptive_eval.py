@@ -35,7 +35,7 @@ _TIER_CACHE: dict[str, str] = {}
 _ROUTE_LOG: list[dict] = []
 
 
-def _adaptive_run_triskill(task_name, item, llm, method="triskill_full", generation_temperature=None):
+def _adaptive_run_triskill(task_name, item, llm, method="triskill_full", generation_temperature=None, max_tokens=None):
     llm = track_llm(llm)
     call_start = len(llm.records)
     # tier: classified once per task (per-task routing), cached across samples
@@ -61,7 +61,11 @@ def _adaptive_run_triskill(task_name, item, llm, method="triskill_full", generat
 
     prof = replace(profile_task(task_name), skills=routed_skills)
     artifact = WorkflowExecutor(prof).execute(
-        item, llm=llm, method="triskill_full", generation_temperature=generation_temperature
+        item,
+        llm=llm,
+        method="triskill_full",
+        generation_temperature=generation_temperature,
+        max_tokens=max_tokens,
     )
     # stamp routing decision into the artifact metadata (saved with the prediction)
     artifact["adaptive_routing"] = {

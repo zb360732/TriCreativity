@@ -10,6 +10,7 @@ from evalscope.api.dataset.utils import record_to_sample_fn
 from evalscope.constants import DEFAULT_EVALSCOPE_CACHE_DIR, HubType
 from evalscope.utils import get_logger
 from evalscope.utils.io_utils import csv_to_list, gen_hash, jsonl_to_list, safe_filename, tsv_to_list
+from evalscope.utils.subset_sampling import resolve_limit_count, sample_subset_indices, select_random_subset
 from .dataset import Dataset, FieldSpec, MemoryDataset, Sample
 from .utils import data_to_samples, shuffle_choices_if_requested
 
@@ -141,14 +142,15 @@ class RemoteDataLoader(DataLoader):
         if self.shuffle:
             dataset = dataset.shuffle(seed=self.seed)
 
-        # limit if requested
-        if self.limit:
-            if isinstance(self.limit, float):
-                self.limit = int(len(dataset) * self.limit)
-            elif isinstance(self.limit, int) and self.limit < 0:
-                raise ValueError('Limit must be a non-negative integer or a float between 0 and 1.')
-            if len(dataset) > self.limit:
-                dataset = dataset.select(range(self.limit))
+        # limit if requested (random subset sampling when not already shuffled)
+        if self.limit is not None:
+            limit_num = resolve_limit_count(len(dataset), self.limit)
+            if limit_num is not None and len(dataset) > limit_num:
+                if self.shuffle:
+                    dataset = dataset.select(range(limit_num))
+                else:
+                    indices = sample_subset_indices(len(dataset), limit_num, seed=self.seed)
+                    dataset = dataset.select(indices)
 
         # convert to list
         dataset = dataset.to_list()
@@ -210,15 +212,16 @@ class LocalDataLoader(DataLoader):
 
         # shuffle if requested
         if self.shuffle:
-            random.shuffle(dataset, self.seed)
+            random.Random(self.seed).shuffle(dataset)
 
-        # limit if requested
-        if self.limit:
-            if isinstance(self.limit, float):
-                self.limit = int(len(dataset) * self.limit)
-            elif isinstance(self.limit, int) and self.limit < 0:
-                raise ValueError('Limit must be a non-negative integer or a float between 0 and 1.')
-            dataset = dataset[:self.limit]
+        # limit if requested (random subset sampling when not already shuffled)
+        if self.limit is not None:
+            limit_num = resolve_limit_count(len(dataset), self.limit)
+            if limit_num is not None and len(dataset) > limit_num:
+                if self.shuffle:
+                    dataset = dataset[:limit_num]
+                else:
+                    dataset = select_random_subset(dataset, limit_num, seed=self.seed)
 
         # repeat k times
         if self.repeats > 1:
@@ -257,15 +260,16 @@ class DictDataLoader(DataLoader):
 
         # shuffle if requested
         if self.shuffle:
-            random.shuffle(dataset, self.seed)
+            random.Random(self.seed).shuffle(dataset)
 
-        # limit if requested
-        if self.limit:
-            if isinstance(self.limit, float):
-                self.limit = int(len(dataset) * self.limit)
-            elif isinstance(self.limit, int) and self.limit < 0:
-                raise ValueError('Limit must be a non-negative integer or a float between 0 and 1.')
-            dataset = dataset[:self.limit]
+        # limit if requested (random subset sampling when not already shuffled)
+        if self.limit is not None:
+            limit_num = resolve_limit_count(len(dataset), self.limit)
+            if limit_num is not None and len(dataset) > limit_num:
+                if self.shuffle:
+                    dataset = dataset[:limit_num]
+                else:
+                    dataset = select_random_subset(dataset, limit_num, seed=self.seed)
 
         # repeat k times
         if self.repeats > 1:

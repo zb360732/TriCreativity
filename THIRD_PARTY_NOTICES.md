@@ -10,4 +10,4 @@ Custom creativity adapters and release portability changes are included alongsid
 
 RAT, BATS, Metaphor, AUT resources, CreativeMath, CS4, NeoCoder, and embedding weights remain subject to their respective original terms. Their original data are not bundled. Preserve notices and source references when preparing these assets locally. The external acquisition pointers recorded in the supplied source are listed in `docs/DATA.md`; availability and rights must be checked before redistributing anything.
 
-Third-party author names and copyright holders in these notices are attribution, not the anonymous submission authors.
+Third-party author names and copyright holders in these notices are upstream attribution, not the TriCreativity authors.

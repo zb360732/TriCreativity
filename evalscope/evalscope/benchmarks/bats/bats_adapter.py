@@ -11,6 +11,7 @@ from evalscope.api.evaluator import TaskState
 from evalscope.api.registry import register_benchmark
 from evalscope.constants import Tags
 from evalscope.utils.logger import get_logger
+from evalscope.utils.subset_sampling import sample_subset_indices
 
 logger = get_logger()
 
@@ -99,22 +100,17 @@ class BATSAdapter(DefaultDataAdapter):
 
             logger.info(f'Loaded {len(data)} BATS {subset} items')
 
-            # 应用limit限制（如果设置了）
+            # 应用随机子集抽样（如果设置了 limit）
+            seed = getattr(self, 'seed', 42)
+            indices = sample_subset_indices(len(data), self.limit, seed=seed)
             if self.limit is not None:
-                if isinstance(self.limit, float) and 0 < self.limit < 1:
-                    # limit是百分比
-                    limit_num = int(len(data) * self.limit)
-                else:
-                    # limit是具体数量
-                    limit_num = int(self.limit)
-                data = data[:limit_num]
-                logger.info(f'Limited to {len(data)} samples (limit={self.limit})')
+                logger.info(f'Randomly sampled {len(indices)} of {len(data)} samples (limit={self.limit}, seed={seed})')
 
-            # 转换为 Sample 对象列表
+            # 转换为 Sample 对象列表，保留原始数据集索引作为 sample.id
             samples = []
-            for idx, item in enumerate(data):
-                sample = self.record_to_sample(item)
-                # 设置样本的index
+            for idx in indices:
+                sample = self.record_to_sample(data[idx])
+                # 设置样本的原始 index
                 sample.id = idx
                 samples.append(sample)
 

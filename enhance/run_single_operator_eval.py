@@ -53,7 +53,7 @@ def _parse_operator_arg(argv: list[str]) -> tuple[str | None, list[str]]:
     return op, out
 
 
-def _single_op_run_triskill(task_name, item, llm, method="triskill_full", generation_temperature=None):
+def _single_op_run_triskill(task_name, item, llm, method="triskill_full", generation_temperature=None, max_tokens=None):
     chain = [_MANDATORY_LAST] if _OP == _MANDATORY_LAST else [_OP, _MANDATORY_LAST]
     prof = replace(profile_task(task_name), skills=tuple(chain))
     executor = WorkflowExecutor(prof)
@@ -62,7 +62,11 @@ def _single_op_run_triskill(task_name, item, llm, method="triskill_full", genera
     # would contaminate a leave-one-in measurement. Force the EXACT chain.
     executor.enhancer.skills = [SKILLS[name] for name in chain if name in SKILLS]
     artifact = executor.execute(
-        item, llm=llm, method="triskill_full", generation_temperature=generation_temperature
+        item,
+        llm=llm,
+        method="triskill_full",
+        generation_temperature=generation_temperature,
+        max_tokens=max_tokens,
     )
     artifact["single_operator"] = {"operator": _OP, "chain": chain}
     return artifact

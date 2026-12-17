@@ -73,6 +73,7 @@ class WorkflowExecutor:
         llm: LLM,
         method: str = "triskill_full",
         generation_temperature: float | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         llm = track_llm(llm)
         call_start = len(llm.records)
@@ -87,6 +88,11 @@ class WorkflowExecutor:
         budgets = dict(self.profile.budgets)
         if generation_temperature is not None:
             budgets["generation_temperature"] = float(generation_temperature)
+        if max_tokens is not None:
+            mt = int(max_tokens)
+            budgets["default_max_json_tokens"] = mt
+            budgets["max_final_tokens"] = mt
+            budgets["direct_seed_max_tokens"] = mt
 
         state = build_state(self.profile.task_name, item, self.profile)
         enhanced_prompt = self.enhancer.enhance(state.original_prompt)
@@ -185,6 +191,7 @@ def run_triskill(
     llm: LLM,
     method: str = "triskill_full",
     generation_temperature: float | None = None,
+    max_tokens: int | None = None,
 ) -> dict[str, Any]:
     """Run a TriSkill workflow.
 
@@ -198,7 +205,11 @@ def run_triskill(
     """
     profile = profile_task(task_name)
     return WorkflowExecutor(profile).execute(
-        item, llm=llm, method=method, generation_temperature=generation_temperature
+        item,
+        llm=llm,
+        method=method,
+        generation_temperature=generation_temperature,
+        max_tokens=max_tokens,
     )
 
 

@@ -36,8 +36,9 @@ def main():
     parser.add_argument("--models", type=Path, default=ROOT / "configs/models.local.json")
     parser.add_argument("--judges", type=Path, default=ROOT / "configs/judges.local.json")
     parser.add_argument("--limit", default="2")
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--temperature", type=float, default=0.7)
-    parser.add_argument("--max-tokens", type=int, default=2048)
+    parser.add_argument("--max-tokens", type=int, default=4096)
     parser.add_argument("--run-name", default=None)
     parser.add_argument("--command-json", action="store_true", help="Print the planned command as JSON for offline validation")
     parser.add_argument("--execute", action="store_true", help="Actually run the command; may incur API charges")
@@ -49,7 +50,7 @@ def main():
     if args.task == "transformation":
         extra["prompt_catalog_path"] = str(ROOT / "evalscope/run/transformation_judge_prompt_experiments/prompt_catalog_strict_v10_psych_hard_no_completion_gate.json")
     dataset_args = json.dumps({args.task: {"extra_params": extra}})
-    common = ["--models-json", str(models), "--limit", args.limit, "--max-tokens", str(args.max_tokens), "--temperature", str(args.temperature), "--work-dir", str(ROOT / "outputs"), "--run-name", args.run_name or f"{args.task}_{args.method}", "--max-parallel", "1", "--eval-batch-size", "1", "--judge-worker-num", "1", "--dataset-args", dataset_args]
+    common = ["--models-json", str(models), "--limit", args.limit, "--seed", str(args.seed), "--max-tokens", str(args.max_tokens), "--temperature", str(args.temperature), "--work-dir", str(ROOT / "outputs"), "--run-name", args.run_name or f"{args.task}_{args.method}", "--max-parallel", "1", "--eval-batch-size", "1", "--judge-worker-num", "1", "--dataset-args", dataset_args]
     if args.method == "direct":
         command = [sys.executable, str(ROOT / "evalscope/run/run_parallel_eval.py"), "--datasets", args.task, *common]
     else:
